@@ -521,7 +521,7 @@
     if (moon)   p += '&moon='   + encodeURIComponent(moon);
     if (rising) p += '&rising=' + encodeURIComponent(rising);
     p += '&status=event&mode=holiday';
-    return CHAR_URL + p;
+    return CHAR_URL + p + (user && user.email ? '#email=' + encodeURIComponent(user.email) : '');
   }
 
   function injectCharBtn(name, core, moon, rising, containerId) {
