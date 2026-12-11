@@ -603,7 +603,7 @@
     p += '&status=event';
     var mode = getCharMode();
     if (mode) p += '&mode=' + mode;
-    return CHAR_URL + p;
+    return CHAR_URL + p + (user && user.email ? '#email=' + encodeURIComponent(user.email) : '');
   }
 
   function injectCharBtn(name, core, moon, rising, containerId) {

@@ -1,5 +1,9 @@
 // netlify/functions/chat.js
-// Proxies Char widget requests to Anthropic's Messages API
+// Proxies Char widget requests to Anthropic's Messages API.
+// Optional free-preview gate: see netlify/lib/char-gate.js (dormant until
+// CHAR_FREE_LIMIT and STRIPE_SECRET_KEY are set in Netlify).
+
+var gate = require('../lib/char-gate');
 
 exports.handler = async function(event) {
   var CORS = {
@@ -18,6 +22,36 @@ exports.handler = async function(event) {
 
   try {
     var body = JSON.parse(event.body);
+
+    // ── Free-preview gate (fails open on any error) ──
+    var limit = parseInt(process.env.CHAR_FREE_LIMIT || '0', 10);
+    var gateState = { enforced: false };
+    var store = null;
+    if (limit > 0 && process.env.STRIPE_SECRET_KEY) {
+      try {
+        var blobs = require('@netlify/blobs');
+        blobs.connectLambda(event);
+        store = blobs.getStore('char-free-usage');
+        gateState = await gate.checkGate({
+          body: body,
+          limit: limit,
+          stripeKey: process.env.STRIPE_SECRET_KEY,
+          store: store,
+          fetchFn: fetch
+        });
+      } catch (gateErr) {
+        console.error('char gate check failed, allowing request:', gateErr.message);
+        gateState = { enforced: false };
+      }
+    }
+
+    if (gateState.enforced && gateState.blocked) {
+      return {
+        statusCode: 402,
+        headers: CORS,
+        body: JSON.stringify({ error: 'free_limit_reached', charUsage: gateState.usage })
+      };
+    }
 
     var response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -43,6 +77,17 @@ exports.handler = async function(event) {
         body: JSON.stringify({ error: data })
       };
     }
+
+    // Count this question only after Char answered it (paid members are not counted)
+    var usage = gateState.usage || null;
+    if (gateState.enforced && !gateState.paid && body.countQuestion === true) {
+      try {
+        usage = await gate.recordQuestion(store, gateState.key, gateState.count, limit);
+      } catch (countErr) {
+        console.error('char gate could not record question:', countErr.message);
+      }
+    }
+    if (usage) data.charUsage = usage;
 
     return {
       statusCode: 200,

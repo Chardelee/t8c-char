@@ -600,6 +600,70 @@
   .char-chat { height: 520px; }
   .char-bubble { max-width: 88%; }
 }
+
+/* ── FREE PREVIEW COUNTER + UPGRADE CARD ── */
+.char-wrap .char-free-counter {
+  display: none !important;
+  font-size: 11px !important;
+  letter-spacing: 1.6px !important;
+  text-transform: uppercase !important;
+  color: #8A1952 !important;
+  background: var(--white) !important;
+  padding: 8px 20px 0 !important;
+  margin: 0 !important;
+  font-family: inherit !important;
+}
+.char-wrap .char-free-counter.show { display: block !important; }
+.char-wrap .char-paywall {
+  border: 1px solid var(--charcoal) !important;
+  border-radius: 10px !important;
+  background: var(--white) !important;
+  padding: 20px 18px !important;
+  margin: 12px 0 4px !important;
+  font-family: 'Lora', serif !important;
+}
+.char-wrap .char-paywall-kicker {
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: #8A1952 !important;
+  margin: 0 0 6px !important;
+}
+.char-wrap .char-paywall-h {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 600 !important;
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  color: var(--charcoal) !important;
+  margin: 0 0 8px !important;
+}
+.char-wrap .char-paywall-p {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: #5E5A56 !important;
+  margin: 0 0 14px !important;
+}
+.char-wrap .char-paywall-btn {
+  display: block !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  font-size: 12px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  padding: 15px 12px !important;
+  border-radius: 10px !important;
+  margin: 0 0 8px !important;
+}
+.char-wrap .char-paywall-btn.primary { background: #8A1952 !important; color: #FFFFFF !important; }
+.char-wrap .char-paywall-btn.secondary { border: 1px solid var(--charcoal) !important; color: var(--charcoal) !important; }
+.char-wrap .char-paywall-fine {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: #5E5A56 !important;
+  text-align: center !important;
+  margin: 6px 0 0 !important;
+}
 </style>
 
 <div class="char-wrap">
@@ -699,6 +763,11 @@
       <input class="char-input" type="text" id="char-name-input" placeholder="What should Char call you?">
     </div>
 
+    <div class="char-field-group">
+      <span class="char-field-label">Your email *</span>
+      <input class="char-input" type="email" id="char-email-input" placeholder="you@email.com" autocomplete="email">
+    </div>
+
     <button class="char-btn" onclick="charStart()">Chat with Char →</button>
   </div>
 
@@ -724,6 +793,8 @@
     <div class="char-disclosure">
       Char is AI, not a human — your messages are processed by our AI provider to generate responses. <a href="https://www.tripleeightcreative.com/privacypolicy" target="_blank" rel="noopener">Privacy policy</a>
     </div>
+
+    <div class="char-free-counter" id="char-free-counter"></div>
 
     <div class="char-input-area">
       <!-- Hidden file input -->
@@ -763,8 +834,25 @@
   // API key lives securely on Netlify — no key needed here
   const MODEL   = 'claude-sonnet-4-6';
 
+  // Stripe payment links for the free-preview upgrade card (public links, no keys)
+  const CHAR_TRIAL_URL   = 'https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d';
+  const CHAR_MONTHLY_URL = 'https://buy.stripe.com/28E6oIdreeSxfQAdsygrS0u';
+  let charPaywalled = false;
+  let charFreeLimit = 0;
+
+  // Quiz hands the email over in the URL fragment (#email=...) so it never reaches server logs.
+  // Read it once, then remove it from the address bar.
+  function charEmailFromHash() {
+    try {
+      var hp = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      var e  = (hp.get('email') || '').trim();
+      if (e) { history.replaceState(null, '', window.location.pathname + window.location.search); }
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '';
+    } catch (err) { return ''; }
+  }
+
   // ── STATE ────────────────────────────────────────────────────────────
-  let charUser    = { name:'', sun:'', moon:'', rising:'', isMember:null };
+  let charUser    = { name:'', sun:'', moon:'', rising:'', isMember:null, email:'' };
 
   // ── MEMBER / GUEST TOGGLE ───────────────────────────────────────────────
   // charModeSwitch — called when guest selects an event from the dropdown
@@ -975,13 +1063,15 @@
 
     if (!sun)  { alert("Please select your Signature Glam style."); return; }
     if (!name) { alert("Please enter your first name."); return; }
+    var email = (document.getElementById('char-email-input').value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert("Please enter a valid email so Char can remember you."); return; }
     if (charUser.isMember === null) { alert("Quick one — pick the option that fits you best."); return; }
     if (charUser.isMember === 'event') {
       var selectedMode = document.getElementById('char-mode').value;
       if (!selectedMode || selectedMode === 'standard') { alert("Please select which event you're at."); return; }
     }
 
-    charUser = { name: name, sun: sun, moon: moon, rising: rising, isMember: charUser.isMember };
+    charUser = { name: name, sun: sun, moon: moon, rising: rising, isMember: charUser.isMember, email: email };
 
     document.getElementById('char-header-glam').innerHTML =
       '✦ ' + sun.replace('The ','') +
@@ -1048,7 +1138,7 @@
   function charSend() {
     const input = document.getElementById('char-input');
     const text  = input.value.trim();
-    if (!text && !pendingPhoto || isTyping) return;
+    if (!text && !pendingPhoto || isTyping || charPaywalled) return;
 
     input.value = '';
     input.style.height = 'auto';
@@ -1137,18 +1227,28 @@
         max_tokens:   800,
         system:       buildSystemPrompt(),
         messages:     messages,
-        charMemberId: getCharMemberId()
+        charMemberId: getCharMemberId(),
+        email:         charUser.email || '',
+        countQuestion: !isOpening
       })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) { return r.json().then(function(d) { d._status = r.status; return d; }); })
     .then(function(data) {
       hideTyping();
       isTyping = false;
       document.getElementById('char-send').disabled = false;
 
+      // Free preview used up (server answers 402 only when the gate is switched on)
+      if (data._status === 402 && data.error === 'free_limit_reached') {
+        if (data.charUsage && data.charUsage.limit) charFreeLimit = data.charUsage.limit;
+        charShowPaywall();
+        return;
+      }
+
       if (data.content && data.content[0]) {
         var reply = data.content[0].text;
         addMessage('char', reply);
+        charHandleUsage(data.charUsage);
         if (!isOpening) {
           chatHistory.push({ role: 'assistant', content: reply });
         } else {
@@ -1176,6 +1276,71 @@
         addMessage('char', "hey beauty — something glitched on my end. Try again in a sec! Luv, Char 💄");
       }
     });
+  }
+
+  // ── FREE PREVIEW: counter + upgrade card ─────────────────────────────
+  // Only runs when the server sends usage info (i.e. the gate is switched on).
+  function charHandleUsage(usage) {
+    if (!usage || !usage.limit) return;
+    charFreeLimit = usage.limit;
+    var left = usage.limit - usage.used;
+    var el = document.getElementById('char-free-counter');
+    if (left > 0) {
+      if (el) {
+        el.textContent = 'Free preview · ' + left + ' of ' + usage.limit + ' question' + (usage.limit === 1 ? '' : 's') + ' left';
+        el.classList.add('show');
+      }
+    } else {
+      charShowPaywall();
+    }
+  }
+
+  function charCheckoutUrl(base) {
+    return charUser.email ? base + '?prefilled_email=' + encodeURIComponent(charUser.email) : base;
+  }
+
+  function charShowPaywall() {
+    if (charPaywalled) return;
+    charPaywalled = true;
+
+    var counter = document.getElementById('char-free-counter');
+    if (counter) counter.classList.remove('show');
+
+    var input = document.getElementById('char-input');
+    var send  = document.getElementById('char-send');
+    if (input) { input.disabled = true; input.placeholder = 'Join to keep asking Char...'; }
+    if (send)  { send.disabled = true; }
+
+    var card = document.createElement('div');
+    card.className = 'char-paywall';
+    card.id = 'char-paywall';
+
+    function add(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      card.appendChild(n);
+      return n;
+    }
+    function addLink(cls, text, href) {
+      var a = add('a', 'char-paywall-btn ' + cls, text);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+
+    var limitText = charFreeLimit ? (charFreeLimit + ' of ' + charFreeLimit + ' free questions used') : 'Free preview complete';
+    add('div', 'char-paywall-kicker', limitText);
+    add('div', 'char-paywall-h', 'Keep going with Char.');
+    add('p', 'char-paywall-p', 'She already knows your Beauty Trinity. Start your free 4-day trial of Inner Circle to keep asking her anything.');
+    addLink('primary', 'Start my 4-day trial', charCheckoutUrl(CHAR_TRIAL_URL));
+    addLink('secondary', 'Or $8.88 per month, no trial', charCheckoutUrl(CHAR_MONTHLY_URL));
+    add('p', 'char-paywall-fine', "Card required. You won't be charged until your 4-day trial ends, then it's $88 for the year, renewing each year. Cancel anytime.");
+    if (charUser.email) add('p', 'char-paywall-fine', 'Use ' + charUser.email + ' at checkout so Char recognizes you.');
+
+    var msgs = document.getElementById('char-messages');
+    msgs.appendChild(card);
+    msgs.scrollTop = msgs.scrollHeight;
   }
 
   // ── UI HELPERS ───────────────────────────────────────────────────────
@@ -1337,7 +1502,7 @@
       }
 
       // Set charUser directly — no form validation needed
-      charUser = { name: pName, sun: pCore, moon: pMoon || '', rising: pRising || '', isMember: status };
+      charUser = { name: pName, sun: pCore, moon: pMoon || '', rising: pRising || '', isMember: status, email: charEmailFromHash() };
 
       // Update the Trinity display header
       var header = document.getElementById('char-header-glam');

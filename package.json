@@ -1,0 +1,9 @@
+{
+  "name": "t8c-char",
+  "private": true,
+  "version": "1.0.0",
+  "description": "T8C Char — AI beauty advisor and Signature Glam quiz",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
