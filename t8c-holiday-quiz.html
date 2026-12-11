@@ -1,4 +1,4 @@
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Alex+Brush&display=swap" rel="stylesheet">
 <style>
 .t8c-quiz{--amber:#9F5E23;--amber-dk:#7A4418;--sand:#E2C3A3;--sand-lt:#FAF0E6;--cream:#F6EEE3;--charcoal:#161112;--muted:#9A7E68;--white:#FFFFFF;--teal:#3D8C8C;--magenta:#B5276E;--holly:#2D5A27;font-family:'Lora',serif !important;width:100% !important;max-width:600px !important;margin:0 auto !important;padding:20px 0 !important;background:transparent !important;}
 .t8c-quiz *,.t8c-quiz *::before,.t8c-quiz *::after{box-sizing:border-box !important;}
@@ -128,6 +128,78 @@
   .t8c-quiz .btn-row .btn{min-width:100% !important;}
   .t8c-quiz .trinity-grid{grid-template-columns:1fr !important;}
 }
+/* ══ EDITORIAL REDESIGN ══ */
+.t8c-quiz{--ink:#161112;--ash:#161112;--pink:#8A0808;--ivory:#F7F1EA;max-width:560px !important;}
+.t8c-quiz .card{background:var(--ivory) !important;border-radius:10px !important;box-shadow:none !important;border:1px solid rgba(22,17,18,0.18) !important;padding:34px 32px 36px !important;overflow:visible !important;}
+.t8c-quiz .card::before{top:14px !important;left:32px !important;right:32px !important;height:4px !important;background:transparent !important;border-top:1px solid var(--ink) !important;border-bottom:1px solid var(--ink) !important;}
+.t8c-quiz .brand-label{color:var(--ink) !important;letter-spacing:2.6px !important;margin:18px 0 18px !important;}
+.t8c-quiz .quiz-h1,.t8c-quiz .quiz-h2,.t8c-quiz .result-name,.t8c-quiz .skin-name{color:var(--ink) !important;}
+.t8c-quiz .quiz-h1 em{color:var(--ink) !important;}
+.t8c-quiz .sub,.t8c-quiz .result-desc,.t8c-quiz .skin-desc,.t8c-quiz .ic-desc,.t8c-quiz .trinity-intro,.t8c-quiz .trinity-card-desc,.t8c-quiz .pps-text,.t8c-quiz .screenshot-note p{color:var(--ash) !important;font-style:normal !important;font-weight:400 !important;}
+.t8c-quiz .sub,.t8c-quiz .result-desc,.t8c-quiz .skin-desc{font-size:15px !important;line-height:1.65 !important;}
+.t8c-quiz .result-tagline,.t8c-quiz .skin-tagline,.t8c-quiz .trinity-card-tagline{color:var(--pink) !important;}
+.t8c-quiz .core-label,.t8c-quiz .look-label,.t8c-quiz .ic-label,.t8c-quiz .pps-label,.t8c-quiz .after-hours-label,.t8c-quiz .skin-routine-label{color:#9F5E23 !important;}
+.t8c-quiz .quiz-label,.t8c-quiz .progress-label,.t8c-quiz .services-label{color:var(--ash) !important;}
+.t8c-quiz .progress-count{color:var(--pink) !important;}
+.t8c-quiz .progress-bar{background:rgba(22,17,18,0.15) !important;border-radius:0 !important;}
+.t8c-quiz .progress-fill{background:var(--ink) !important;border-radius:0 !important;}
+.t8c-quiz .question-text{color:var(--ink) !important;font-weight:600 !important;}
+.t8c-quiz .quiz-input,.t8c-quiz .event-select{background:transparent !important;border:0 !important;border-bottom:1px solid var(--ink) !important;border-radius:0 !important;padding:10px 2px !important;font-weight:400 !important;}
+.t8c-quiz .quiz-input:focus,.t8c-quiz .event-select:focus{border-bottom-color:var(--pink) !important;box-shadow:0 1px 0 var(--pink) !important;}
+.t8c-quiz .track-card,.t8c-quiz .event-toggle-btn,.t8c-quiz .option{background:transparent !important;border:1px solid var(--ink) !important;border-radius:10px !important;}
+.t8c-quiz .track-card:hover,.t8c-quiz .option:hover,.t8c-quiz .event-toggle-btn:hover{background:rgba(138,8,8,0.06) !important;border-color:var(--pink) !important;transform:none !important;}
+.t8c-quiz .track-card.selected,.t8c-quiz .option.selected,.t8c-quiz .event-toggle-btn.selected{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--ivory) !important;}
+.t8c-quiz .track-card.selected .track-title,.t8c-quiz .track-card.selected .track-sub{color:var(--ivory) !important;}
+.t8c-quiz .option.selected *{color:var(--ivory) !important;}
+.t8c-quiz .track-icon{display:none !important;}
+.t8c-quiz .opt-letter{background:transparent !important;border:1px solid currentColor !important;border-radius:50% !important;}
+.t8c-quiz .option.selected .opt-letter{background:var(--ivory) !important;color:var(--ink) !important;}
+.t8c-quiz .btn{border-radius:10px !important;}
+.t8c-quiz .btn-primary{background:var(--pink) !important;}
+.t8c-quiz .btn-primary:hover{background:#6a0606 !important;}
+.t8c-quiz .btn-primary:disabled{background:rgba(22,17,18,0.18) !important;color:var(--ash) !important;}
+.t8c-quiz .btn-outline,.t8c-quiz .save-results-btn{color:var(--ink) !important;border:1px solid var(--ink) !important;border-radius:10px !important;background:transparent !important;}
+.t8c-quiz .result-eyebrow,.t8c-quiz .skin-eyebrow{background:transparent !important;border:0 !important;border-top:1px solid var(--ink) !important;border-bottom:1px solid rgba(22,17,18,0.25) !important;border-radius:0 !important;color:var(--ink) !important;padding:7px 0 !important;display:block !important;}
+.t8c-quiz .look-box,.t8c-quiz .after-hours-box,.t8c-quiz .skin-routine-box{background:transparent !important;border:0 !important;border-top:1px solid var(--ink) !important;border-radius:0 !important;padding:14px 0 !important;}
+.t8c-quiz .pps-wrap,.t8c-quiz .trinity-card,.t8c-quiz .screenshot-note,.t8c-quiz .ic-box{background:transparent !important;border:1px solid rgba(22,17,18,0.4) !important;border-radius:10px !important;}
+.t8c-quiz .ic-box{border:1px solid var(--ink) !important;padding:20px 20px 18px !important;}
+.t8c-quiz .ic-title{font-size:22px !important;font-weight:600 !important;color:var(--ink) !important;}
+.t8c-quiz .ic-free{background:transparent !important;padding:0 !important;color:var(--ash) !important;}
+.t8c-quiz .ic-trial-btn,.t8c-quiz .ic-monthly-btn{display:block !important;text-align:center !important;text-decoration:none !important;font-size:12px !important;letter-spacing:2px !important;text-transform:uppercase !important;font-weight:500 !important;padding:15px 12px !important;border-radius:10px !important;margin:0 0 8px !important;}
+.t8c-quiz .ic-trial-btn{background:var(--pink) !important;color:#fff !important;}
+.t8c-quiz .ic-monthly-btn{border:1px solid var(--ink) !important;color:var(--ink) !important;}
+.t8c-quiz .ic-fine{font-size:12px !important;line-height:1.45 !important;color:var(--ash) !important;text-align:center !important;margin:6px 0 0 !important;}
+.t8c-quiz .moon-badge,.t8c-quiz .rising-badge{background:transparent !important;border:1px solid var(--ink) !important;color:var(--ink) !important;}
+.t8c-quiz .service-link{border:0 !important;border-bottom:1px solid rgba(22,17,18,0.25) !important;border-radius:0 !important;}
+.t8c-quiz .glamazine-box{border-radius:10px !important;}
+.t8c-quiz .glamazine-btn{background:var(--pink) !important;border-radius:10px !important;}
+.t8c-quiz .amber-ring{border-top-color:var(--pink) !important;}
+/* Char CTA: script wordmark feel, pinned to the bottom while results scroll */
+#t8c-char-cta-makeup,#t8c-char-cta-skin{position:sticky !important;bottom:0 !important;z-index:5 !important;margin:0 -32px -36px !important;padding:12px 32px 16px !important;background:linear-gradient(to bottom,rgba(247,241,234,0),#F7F1EA 30%) !important;}
+.t8c-quiz .char-cta-btn{background:var(--pink) !important;border-radius:10px !important;padding:16px 20px !important;margin-top:0 !important;box-shadow:0 6px 18px rgba(138,8,8,0.25) !important;}
+@media(max-width:520px){
+  .t8c-quiz .card{padding:30px 20px 32px !important;}
+  .t8c-quiz .card::before{left:20px !important;right:20px !important;}
+  #t8c-char-cta-makeup,#t8c-char-cta-skin{margin:0 -20px -32px !important;padding:12px 20px 16px !important;}
+}
+
+.t8c-quiz .holiday-intro-box{background:transparent !important;border:1px solid var(--ink) !important;border-radius:10px !important;}
+.t8c-quiz .holiday-intro-headline,.t8c-quiz .holiday-intro-body{color:var(--ink) !important;font-style:normal !important;}
+.t8c-quiz .holiday-gift-btn{background:var(--pink) !important;border-radius:10px !important;}
+.t8c-quiz .holiday-gift-box{border-radius:10px !important;}
+.t8c-quiz .ic-upgrade-link{color:var(--ink) !important;}
+.t8c-quiz .quiz-section-label{display:block !important;font-family:'Lora',serif !important;font-size:10.5px !important;font-weight:500 !important;letter-spacing:2.4px !important;text-transform:uppercase !important;color:var(--ink) !important;margin:26px 0 10px !important;}
+.t8c-quiz .quiz-tagline{font-family:'Playfair Display',serif !important;font-style:italic !important;font-size:20px !important;color:var(--ink) !important;margin:0 0 14px !important;line-height:1.3 !important;}
+.t8c-quiz .track-card{text-align:left !important;padding:18px 18px !important;}
+.t8c-quiz .track-title{font-size:18px !important;}
+.t8c-quiz .track-sub{font-style:normal !important;font-size:13px !important;color:var(--ink) !important;}
+.t8c-quiz .event-toggle-btn{font-size:13px !important;letter-spacing:.5px !important;}
+.t8c-quiz .track-card.selected .track-title,.t8c-quiz .track-card.selected .track-sub{color:var(--ivory) !important;}
+.t8c-quiz .core-label,.t8c-quiz .look-label,.t8c-quiz .ic-label,.t8c-quiz .pps-label,.t8c-quiz .after-hours-label,.t8c-quiz .skin-routine-label,.t8c-quiz .opt-letter,.t8c-quiz .brand-label{color:var(--ink) !important;}
+.t8c-quiz .progress-count{color:var(--pink) !important;}
+.t8c-quiz .event-toggle-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;}
+.t8c-quiz .event-toggle-btn{padding:15px 14px !important;font-family:'Lora',serif !important;font-size:13px !important;font-weight:500 !important;letter-spacing:1px !important;text-transform:uppercase !important;color:var(--ink) !important;cursor:pointer !important;text-align:center !important;}
+.t8c-quiz .event-toggle-btn.selected{color:var(--ivory) !important;}
 </style>
 
 <div class="t8c-quiz">
@@ -135,30 +207,36 @@
   <!-- TRACK SELECTION -->
   <div class="screen active" id="t8c-s-track">
     <div class="card">
-      <span class="brand-label">Triple Eight Creative | Holiday 2026</span>
-      <div class="quiz-h1">Know Their Signature.<br><em>Gift Their Style.</em></div>
-      <p class="sub">A little beauty discovery for the holidays. Explore the makeup, skincare, and beauty details that feel like you — then find products and gifts inspired by what you love.</p>
-      <p class="sub" style="margin-top:-4px !important;">Customers may explore either pathway regardless of gender.</p>
-      <div class="track-grid">
+      <span class="brand-label">Triple Eight Creative</span>
+      <div class="quiz-h1">The Signature Beauty Test.</div>
+      <p class="quiz-tagline">Discover what makes beauty yours.</p>
+      <p class="sub">Beauty is personal. Discover the styles, rituals and preferences that make up your beauty identity, from your everyday essentials to the moments worth getting ready for.</p>
+
+      <span class="quiz-section-label">Where are you taking the test?</span>
+      <div class="event-toggle-grid">
+        <button type="button" class="event-toggle-btn selected" id="evt-own-btn" onclick="setEventMode('own')">On My Own</button>
+        <button type="button" class="event-toggle-btn" id="evt-event-btn" onclick="setEventMode('event')">At an Event</button>
+      </div>
+
+      <span class="quiz-section-label">What would you like to explore?</span>
+      <div class="track-grid" style="margin-top:0 !important;">
         <div class="track-card" id="track-makeup" onclick="selectTrack('makeup')">
-          <span class="track-icon">💄</span>
           <span class="track-title">Signature Glam</span>
-          <p class="track-sub">5 styles, your Beauty Trinity — Core, Moon &amp; Rising</p>
+          <p class="track-sub">Makeup, personal style and your Beauty Trinity.</p>
         </div>
         <div class="track-card" id="track-skin" onclick="selectTrack('skin')">
-          <span class="track-icon">✨</span>
           <span class="track-title">Signature Skin</span>
-          <p class="track-sub">4 personas, skincare &amp; grooming, routine-first results</p>
+          <p class="track-sub">Skincare, grooming and your personal beauty rituals.</p>
         </div>
       </div>
-      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Discover Your Signature →</button>
+      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Begin Your Discovery</button>
     </div>
   </div>
 
   <!-- EMAIL CAPTURE -->
   <div class="screen" id="t8c-s-info">
     <div class="card">
-      <span class="brand-label">Triple Eight Creative | Holiday 2026</span>
+      <span class="brand-label">Triple Eight Creative</span>
       <div class="quiz-h2">Before we begin...</div>
       <p class="sub">Drop your name and email — we'll send your results straight to your inbox.</p>
       <div class="form-group"><span class="quiz-label">First Name *</span><input class="quiz-input" type="text" id="t8c-fn" placeholder="Your first name"></div>
@@ -369,6 +447,8 @@
 
   let activeTrack=null,currentQ=0,answers=[],user={firstName:'',email:''};
 
+  let eventMode='own';
+  window.setEventMode=function(m){eventMode=m;document.getElementById('evt-own-btn').classList.toggle('selected',m==='own');document.getElementById('evt-event-btn').classList.toggle('selected',m==='event');};
   window.selectTrack=function(t){activeTrack=t;document.querySelectorAll('.t8c-quiz .track-card').forEach(c=>c.classList.remove('selected'));document.getElementById('track-'+t).classList.add('selected');document.getElementById('track-next-btn').disabled=false;};
   window.t8cGo=function(id){document.querySelectorAll('.t8c-quiz .screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');const top=document.querySelector('.t8c-quiz').getBoundingClientRect().top;if(top<0)window.scrollTo({top:window.scrollY+top-20,behavior:'smooth'});};
   window.t8cStart=function(){const fn=document.getElementById('t8c-fn').value.trim(),em=document.getElementById('t8c-em').value.trim();if(!fn){alert("Please enter your first name.");return;}if(!em||!em.includes('@')){alert("Please enter a valid email address.");return;}user={firstName:fn,email:em};currentQ=0;answers=[];document.getElementById('t8c-track-label').textContent=activeTrack==='skin'?'Signature Skin Test':'Signature Glam Test';renderQ(0);t8cGo('t8c-s-question');};
@@ -520,7 +600,7 @@
     p += '&core=' + encodeURIComponent(core);
     if (moon)   p += '&moon='   + encodeURIComponent(moon);
     if (rising) p += '&rising=' + encodeURIComponent(rising);
-    p += '&status=event&mode=holiday';
+    p += '&status=' + (eventMode==='event' ? 'event' : 'exploring') + '&mode=holiday';
     return CHAR_URL + p + (user && user.email ? '#email=' + encodeURIComponent(user.email) : '');
   }
 
@@ -528,7 +608,7 @@
     var container = document.getElementById(containerId);
     if (!container) return;
     var link = buildCharLink(name, core, moon, rising);
-    container.innerHTML = '<a class="char-cta-btn" href="' + link + '" target="_blank">✦ Talk with Char →</a>';
+    container.innerHTML = '<a class="char-cta-btn" href="' + link + '" target="_blank">Talk to Char about my results →</a>';
   }
 
   // ── SOURCE TRACKING — reads ?source= from URL, falls back to 'T8C Holiday Hub'
@@ -569,7 +649,7 @@
 
   // ── SAVE RESULTS ──────────────────────────────────────────────────────
   window.t8cSaveResults = function(track) {
-    var lines = ['✦ YOUR BEAUTY SIGNATURE', 'Triple Eight Creative | Holiday 2026', ''];
+    var lines = ['✦ YOUR BEAUTY SIGNATURE', 'Triple Eight Creative', ''];
 
     if (track === 'makeup') {
       var core   = document.getElementById('t8c-rname').textContent;
