@@ -79,6 +79,14 @@ exports.handler = async function(event) {
       return { statusCode: 200, headers: CORS, body: JSON.stringify({ success: true, note: 'logging disabled' }) };
     }
 
+    // Quiz results reuse the existing sheet columns (no Apps Script change needed):
+    // Topics = "Quiz result: <test>", Keywords = source, Turn Count = 0
+    if (eventType === 'quiz_result') {
+      topics   = 'Quiz result: ' + (track || 'Signature Beauty Test');
+      keywords = source;
+      turnCount = 0;
+    }
+
     var payload = JSON.stringify({ topics, keywords, glamType, moon, rising, sessionId, turnCount, event: eventType, track, source });
 
     // Use redirect:'manual' — GAS does a 302 on POST and fetch's auto-follow
