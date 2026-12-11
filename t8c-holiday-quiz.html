@@ -339,7 +339,7 @@
       <div class="services-list">
         <a class="service-link" href="https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=100121209" target="_blank"><span>Holiday Glam — $375</span><span>→</span></a>
         <a class="service-link" href="https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=100943144" target="_blank"><span>Signature Glam Package — Makeup &amp; Hair</span><span>→</span></a>
-        <a class="service-link" href="https://app.acuityscheduling.com/catalog/841647ca/?productId=2309549&clearCart=true" target="_blank"><span>Gift a Signature Glam Experience 🎁</span><span>→</span></a>
+        <a class="service-link" href="https://buy.stripe.com/dRmdRabj68u9bAkgEKgrS0v" target="_blank"><span>Gift a Signature Glam Experience 🎁</span><span>→</span></a>
       </div>
 
       <hr class="divider">
@@ -348,7 +348,7 @@
         <div class="ic-title">Welcome to Inner Circle.</div>
         <p class="ic-desc">You've found your Beauty Trinity. Char already knows your results — tap below and she'll open right where you left off. No re-entering anything.</p>
         <p class="ic-free">✓ You're now part of Inner Circle Free. Your Beauty Trinity and Holiday access are confirmed.</p>
-        <a class="ic-upgrade-link" href="https://app.acuityscheduling.com/catalog/841647ca/?productId=2309549&clearCart=true" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
+        <a class="ic-upgrade-link" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
       </div>
 
       <div class="btn-row">
@@ -357,6 +357,8 @@
       </div>
       <div class="email-notice" id="t8c-notice-makeup"></div>
       <button class="save-results-btn" onclick="t8cSaveResults('makeup')">↓ Save My Results</button>
+      <button class="save-results-btn share-btn" id="t8c-share-makeup" onclick="t8cShare('makeup')">Send to a friend →</button>
+      <button class="save-results-btn share-btn" id="t8c-card-makeup" onclick="t8cCard('makeup')">Save a card to post →</button>
       <div id="t8c-char-cta-makeup"></div>
     </div>
   </div>
@@ -421,14 +423,14 @@
         <div class="ic-title">Welcome to Inner Circle.</div>
         <p class="ic-desc">You've found your Skin Style. Char already knows your results — tap below and she'll open right where you left off. No re-entering anything.</p>
         <p class="ic-free">✓ You're now part of Inner Circle Free. Your Skin Style and Holiday access are confirmed.</p>
-        <a class="ic-upgrade-link" href="https://app.acuityscheduling.com/catalog/841647ca/?productId=2309549&clearCart=true" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
+        <a class="ic-upgrade-link" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
       </div>
 
       <span class="services-label">Holiday Glam Services</span>
       <div class="services-list">
         <a class="service-link" href="https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=100121209" target="_blank"><span>Holiday Glam — $375</span><span>→</span></a>
         <a class="service-link" href="https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=100943144" target="_blank"><span>Signature Glam Package — Makeup &amp; Hair</span><span>→</span></a>
-        <a class="service-link" href="https://app.acuityscheduling.com/catalog/841647ca/?productId=2309549&clearCart=true" target="_blank"><span>Gift a Signature Glam Experience 🎁</span><span>→</span></a>
+        <a class="service-link" href="https://buy.stripe.com/dRmdRabj68u9bAkgEKgrS0v" target="_blank"><span>Gift a Signature Glam Experience 🎁</span><span>→</span></a>
       </div>
 
       <div class="btn-row">
@@ -437,6 +439,8 @@
       </div>
       <div class="email-notice" id="t8c-notice-skin"></div>
       <button class="save-results-btn" onclick="t8cSaveResults('skin')">↓ Save My Results</button>
+      <button class="save-results-btn share-btn" id="t8c-share-skin" onclick="t8cShare('skin')">Send to a friend →</button>
+      <button class="save-results-btn share-btn" id="t8c-card-skin" onclick="t8cCard('skin')">Save a card to post →</button>
       <div id="t8c-char-cta-skin"></div>
     </div>
   </div>
@@ -618,6 +622,98 @@
   const urlSourceParam = new URLSearchParams(window.location.search).get('source') || 'T8C Holiday Hub';
 
   // ── KIT SUBSCRIBE ─────────────────────────────────────────────────────
+  // ── SOCIAL CARD ──────────────────────────────────────────────────────
+  // Draws a 1080x1920 Stories-size card with the result (no name or email) and shares or downloads it.
+  function t8cText(id){var e=document.getElementById(id);return e?(e.textContent||'').trim():'';}
+  function cardSpaced(ctx,txt,x,y,sp,align){
+    txt=txt.toUpperCase();var w=0,i,ws=[];
+    for(i=0;i<txt.length;i++){var cw=ctx.measureText(txt[i]).width;ws.push(cw);w+=cw+sp;}
+    w-=sp;var cx=align==='center'?x-w/2:x;
+    for(i=0;i<txt.length;i++){ctx.fillText(txt[i],cx,y);cx+=ws[i]+sp;}
+  }
+  function cardWrap(ctx,txt,maxW){
+    var words=txt.split(' '),lines=[],cur='';
+    words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});
+    if(cur)lines.push(cur);return lines;
+  }
+  window.t8cCard = function(track) {
+    var skin = track==='skin';
+    var d = skin
+      ? { name:t8cText('t8c-skin-name'), tag:t8cText('t8c-skin-tagline'), moon:t8cText('t8c-skin-moon-name'), rising:t8cText('t8c-skin-rising-name'), kicker:'My Holiday Signature Skin' }
+      : { name:t8cText('t8c-rname'),     tag:t8cText('t8c-rtagline'),     moon:t8cText('t8c-moon-name'),      rising:t8cText('t8c-rising-name'),      kicker:'My Holiday Signature Glam' };
+    var btn=document.getElementById('t8c-card-'+track), orig=btn?btn.textContent:'';
+    if(btn)btn.textContent='Making your card…';
+    var fonts=['700 90px "Playfair Display"','italic 400 40px "Playfair Display"','400 30px "Lora"','500 30px "Lora"'];
+    Promise.all(fonts.map(function(f){return document.fonts.load(f);})).catch(function(){}).then(function(){
+      var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      var INK='#161112',PINK='#8A0808',BRONZE='#161112',IVORY='#F7F1EA';
+      x.fillStyle=IVORY;x.fillRect(0,0,W,H);
+      x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(60,60,W-120,H-120);
+      x.fillStyle=INK;x.fillRect(120,170,W-240,2);x.fillRect(120,182,W-240,2);
+      x.textBaseline='alphabetic';x.fillStyle=INK;x.font='500 30px "Lora",Georgia,serif';
+      cardSpaced(x,'Triple Eight Creative',W/2,260,9,'center');
+      x.fillStyle=BRONZE;x.font='500 28px "Lora",Georgia,serif';cardSpaced(x,d.kicker,W/2,450,8,'center');
+      x.fillStyle=INK;x.font='700 118px "Playfair Display",Georgia,serif';x.textAlign='left';
+      var lines=cardWrap(x,d.name,W-240),y=580;
+      lines.forEach(function(l){x.textAlign='center';x.fillText(l,W/2,y);y+=132;});
+      x.fillStyle=PINK;x.font='italic 400 52px "Playfair Display",Georgia,serif';x.textAlign='center';x.fillText(d.tag,W/2,y+30);
+      y+=130;x.fillStyle=INK;x.fillRect(120,y,W-240,2);y+=96;
+      [['Moon',d.moon],['Rising',d.rising]].forEach(function(r){
+        x.fillStyle=BRONZE;x.font='500 26px "Lora",Georgia,serif';x.textAlign='left';cardSpaced(x,r[0],W/2,y,7,'center');
+        x.fillStyle=INK;x.font='600 56px "Playfair Display",Georgia,serif';x.textAlign='center';x.fillText(r[1],W/2,y+74);y+=175;
+      });
+      x.fillStyle=INK;x.textAlign='center';x.font='700 64px "Playfair Display",Georgia,serif';x.fillText('The Signature Beauty Test.',W/2,H-390);
+      x.fillStyle=PINK;x.font='italic 400 40px "Playfair Display",Georgia,serif';x.fillText('The Holiday Edition.',W/2,H-320);
+      var bw=560,bh=96,bx=(W-bw)/2,by=H-260;x.fillStyle=PINK;
+      if(x.roundRect){x.beginPath();x.roundRect(bx,by,bw,bh,14);x.fill();}else{x.fillRect(bx,by,bw,bh);}
+      x.fillStyle='#fff';x.font='500 28px "Lora",Georgia,serif';cardSpaced(x,'Take the test',W/2,by+60,7,'center');
+      x.fillStyle=INK;x.font='400 30px "Lora",Georgia,serif';x.fillText('tripleeightcreative.com',W/2,H-110);
+      c.toBlob(function(blob){
+        var file=new File([blob],'my-signature-beauty-result.png',{type:'image/png'});
+        var done=function(){if(btn)btn.textContent=orig;};
+        try{ if(navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'The Signature Beauty Test'}).then(done).catch(done);
+          try{fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({event:'quiz_share',track:skin?'Signature Skin':'Signature Glam',glamType:d.name,source:'social card',messages:[]})}).catch(function(){});}catch(e){}
+          return; } }catch(e){}
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-signature-beauty-result.png';document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+        if(btn){btn.textContent='✓ Card saved to your device';setTimeout(done,3000);}
+        try{fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({event:'quiz_share',track:skin?'Signature Skin':'Signature Glam',glamType:d.name,source:'social card',messages:[]})}).catch(function(){});}catch(e){}
+      },'image/png');
+    });
+  };
+
+  // ── SEND TO A FRIEND ─────────────────────────────────────────────────
+  // Shares the quiz link (never the person's email). ?source=friend flows into the CRM + Kit source.
+  var lastResult = { glam:'', track:'makeup' };
+  window.t8cShare = function(track) {
+    var base = window.location.origin + window.location.pathname;
+    var url  = base + '?source=friend';
+    var text = lastResult.glam
+      ? 'I just took The Signature Beauty Test: The Holiday Edition and got ' + lastResult.glam + '. Find your holiday signature:'
+      : 'Find your holiday signature. Take The Signature Beauty Test: The Holiday Edition:';
+    var btn  = document.getElementById('t8c-share-' + track);
+    try { fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger', { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body:JSON.stringify({ event:'quiz_share', track: track==='skin'?'Signature Skin':'Signature Glam', glamType:lastResult.glam, source:'friend share', messages:[] }) }).catch(function(){}); } catch(e){}
+    if (navigator.share) {
+      navigator.share({ title:'The Signature Beauty Test', text:text, url:url }).catch(function(){});
+      return;
+    }
+    var full = text + ' ' + url;
+    var done = function(){ if(btn){ var o=btn.textContent; btn.textContent='✓ Link copied. Paste it to a friend'; setTimeout(function(){btn.textContent=o;},3000);} };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(full).then(done).catch(function(){ window.prompt('Copy this link to send to a friend:', full); }); }
+    else { window.prompt('Copy this link to send to a friend:', full); }
+  };
+
+  // Logs the quiz result (style names only, no email) to the Char Insights sheet every time a result is shown
+  function logQuizResult(glamtype,moon,rising,track,source){
+    var sid='';
+    try{sid=localStorage.getItem('t8c_char_member_id');if(!sid){sid='char_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem('t8c_char_member_id',sid);}}catch(e){sid='quiz_'+Date.now().toString(36);}
+    fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger',{
+      method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({event:'quiz_result',track:track==='skin'?'Signature Skin':'Signature Glam',glamType:glamtype,moon:moon,rising:rising,source:source,sessionId:sid,messages:[]})
+    }).catch(function(){});
+  }
+
   // Logs the quiz result (style names only, no email) to the Char Insights sheet every time a result is shown
   function logQuizResult(glamtype,moon,rising,track,source){
     var sid='';
@@ -629,6 +725,7 @@
   }
 
   function sendToKit(glamtype,moon,rising,track){
+    lastResult = { glam: glamtype, track: track };
     try{logQuizResult(glamtype,moon,rising,track,(eventMode==='event'?'Holiday Edition (event)':'Holiday Edition')+(urlSourceParam?' / '+urlSourceParam:''));}catch(e){}
     const noticeId=track==='skin'?'t8c-notice-skin':'t8c-notice-makeup';
     const notice=document.getElementById(noticeId);
@@ -722,7 +819,7 @@
     lines.push('https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=category:T8C%20Holiday');
     lines.push('');
     lines.push('Gift a Signature Glam Experience:');
-    lines.push('https://app.acuityscheduling.com/catalog/841647ca/?productId=2309549&clearCart=true');
+    lines.push('https://buy.stripe.com/dRmdRabj68u9bAkgEKgrS0v');
     lines.push('');
     lines.push('tripleeightcreative.com');
 
