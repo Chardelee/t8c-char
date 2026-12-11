@@ -1349,6 +1349,9 @@
             { role: 'assistant', content: reply }
           ];
         }
+        // Log conversation patterns after every 3rd completed exchange
+        var userTurns = chatHistory.filter(function(m) { return m.role === 'user'; }).length;
+        if (userTurns > 0 && userTurns % 3 === 0) { charLogPatterns(); }
       } else if (onFailRetry) {
         hideTyping();
         isTyping = false;
@@ -1620,6 +1623,37 @@
       setTimeout(charInitialMessage, 1200);
     }
   });
+
+
+  // ── ANALYTICS LOGGER ─────────────────────────────────────────────────
+  // Sends pattern data (topics/keywords only, NO transcripts) to the Char Insights sheet.
+  // Fires after every 3rd user turn and on page exit.
+  var _loggedTurns = 0;
+  function charLogPatterns() {
+    if (chatHistory.length < 2) return;
+    var turnCount = chatHistory.filter(function(m) { return m.role === 'user'; }).length;
+    if (turnCount === _loggedTurns) return;
+    _loggedTurns = turnCount;
+    var payload = {
+      messages: chatHistory.map(function(m) {
+        var content = m.content;
+        if (Array.isArray(content)) {
+          content = content.filter(function(c) { return c.type === 'text'; }).map(function(c) { return c.text; }).join(' ');
+        }
+        return { role: m.role, content: content };
+      }),
+      glamType:  charUser.sun    || '',
+      moon:      charUser.moon   || '',
+      rising:    charUser.rising || '',
+      sessionId: getCharMemberId()
+    };
+    fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), keepalive: true
+    }).catch(function() {});
+  }
+  window.addEventListener('pagehide', charLogPatterns);
+  window.addEventListener('visibilitychange', function() { if (document.visibilityState === 'hidden') charLogPatterns(); });
 
 </script>
 

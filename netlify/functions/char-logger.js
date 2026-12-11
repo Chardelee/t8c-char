@@ -60,6 +60,9 @@ exports.handler = async function(event) {
     var moon     = data.moon      || '';
     var rising   = data.rising    || '';
     var sessionId = data.sessionId || '';
+    var eventType = data.event    || 'chat';
+    var track     = data.track    || '';
+    var source    = data.source   || '';
 
     // Only extract from USER messages — never log Char's responses
     var userText = messages
@@ -76,7 +79,7 @@ exports.handler = async function(event) {
       return { statusCode: 200, headers: CORS, body: JSON.stringify({ success: true, note: 'logging disabled' }) };
     }
 
-    var payload = JSON.stringify({ topics, keywords, glamType, moon, rising, sessionId, turnCount });
+    var payload = JSON.stringify({ topics, keywords, glamType, moon, rising, sessionId, turnCount, event: eventType, track, source });
 
     // Use redirect:'manual' — GAS does a 302 on POST and fetch's auto-follow
     // converts POST→GET, which means doPost() never fires.

@@ -690,7 +690,18 @@
     return track === 'skin' ? 'Skin Style Test' : 'Signature Glam Test';
   }
 
+  // Logs the quiz result (style names only, no email) to the Char Insights sheet every time a result is shown
+  function logQuizResult(glamtype,moon,rising,track,source){
+    var sid='';
+    try{sid=localStorage.getItem('t8c_char_member_id');if(!sid){sid='char_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem('t8c_char_member_id',sid);}}catch(e){sid='quiz_'+Date.now().toString(36);}
+    fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger',{
+      method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({event:'quiz_result',track:track==='skin'?'Signature Skin':'Signature Glam',glamType:glamtype,moon:moon,rising:rising,source:source,sessionId:sid,messages:[]})
+    }).catch(function(){});
+  }
+
   function sendToKit(glamtype,moon,rising,track){
+    try{logQuizResult(glamtype,moon,rising,track,getEventSource(track));}catch(e){}
     const noticeId=track==='skin'?'t8c-notice-skin':'t8c-notice-makeup';
     const notice=document.getElementById(noticeId);
     const source=getEventSource(track);
