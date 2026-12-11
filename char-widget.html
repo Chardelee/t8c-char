@@ -1,4 +1,4 @@
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Alex+Brush&display=swap" rel="stylesheet">
 
 <style>
 .char-wrap {
@@ -664,6 +664,98 @@
   text-align: center !important;
   margin: 6px 0 0 !important;
 }
+
+/* ══ EDITORIAL REDESIGN (matches the Signature Glam quiz) ══ */
+.char-wrap { --amber:#9F5E23; --ivory:#F7F1EA; --ink:#161112; --ash:#5E5A56; --char-pink:#8A1952; max-width: 560px !important; }
+.char-wrap .char-onboard, .char-wrap .char-chat {
+  background: var(--ivory) !important; border-radius: 10px !important; box-shadow: none !important;
+  border: 1px solid rgba(22,17,18,0.18) !important; color: var(--ink) !important;
+}
+.char-wrap .char-onboard { padding: 34px 32px 36px !important; }
+.char-wrap .char-onboard::before { height: 3px !important; background: var(--ink) !important; top: 14px !important; left: 32px !important; right: 32px !important; border-top: 1px solid var(--ink) !important; border-bottom: 0 !important; height: 4px !important; background: transparent !important; border-bottom: 1px solid var(--ink) !important; }
+.char-wrap .char-avatar { display: none !important; }
+.char-wrap .char-avatar-wrap { align-items: baseline !important; margin: 14px 0 22px !important; gap: 12px !important; flex-wrap: wrap !important; }
+.char-wrap .char-avatar-info .char-name { display: block !important; font-family: 'Alex Brush','Snell Roundhand',cursive !important; font-size: 64px !important; font-weight: 400 !important; line-height: .9 !important; color: var(--char-pink) !important; }
+.char-wrap .char-avatar-info .char-title { display: block !important; margin-top: 6px !important; font-size: 11px !important; font-style: normal !important; letter-spacing: 2.2px !important; text-transform: uppercase !important; color: var(--ash) !important; }
+.char-wrap .char-onboard-h { font-size: 30px !important; color: var(--ink) !important; }
+.char-wrap .char-onboard-h em { color: var(--char-pink) !important; }
+.char-wrap .char-onboard-sub { font-style: normal !important; font-weight: 400 !important; color: var(--ash) !important; font-size: 15px !important; line-height: 1.6 !important; }
+.char-wrap .char-field-label { color: var(--ash) !important; letter-spacing: 2px !important; font-size: 10.5px !important; }
+.char-wrap .char-select, .char-wrap .char-input { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; padding: 10px 2px !important; font-size: 16px !important; font-weight: 400 !important; }
+.char-wrap .char-select:focus, .char-wrap .char-input:focus { border-bottom-color: var(--char-pink) !important; box-shadow: 0 1px 0 var(--char-pink) !important; }
+.char-wrap .char-member-btn { background: transparent !important; border: 1px solid var(--ink) !important; border-radius: 10px !important; color: var(--ink) !important; font-size: 12.5px !important; font-weight: 400 !important; }
+.char-wrap .char-member-btn:hover { background: rgba(138,25,82,0.06) !important; border-color: var(--char-pink) !important; }
+.char-wrap .char-member-btn.selected { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--ivory) !important; }
+.char-wrap .char-btn { background: var(--char-pink) !important; border-radius: 10px !important; padding: 17px 24px !important; font-size: 12px !important; letter-spacing: 2.2px !important; }
+.char-wrap .char-btn:hover { background: #6e1342 !important; }
+.char-wrap .char-event-toggle { background: transparent !important; border: 1px solid var(--ink) !important; border-radius: 10px !important; }
+
+/* chat shell */
+.char-wrap .char-chat { height: 680px !important; }
+.char-wrap .char-header { background: transparent !important; flex-wrap: wrap !important; align-items: baseline !important; padding: 20px 28px 0 !important; gap: 0 12px !important; position: relative !important; }
+.char-wrap .char-header::before { content: ''; flex: 0 0 100%; height: 4px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
+.char-wrap .char-header-avatar { display: none !important; }
+.char-wrap .char-header-info { display: flex !important; align-items: baseline !important; gap: 12px !important; flex-wrap: wrap !important; }
+.char-wrap .char-header-info .char-header-name { font-family: 'Alex Brush','Snell Roundhand',cursive !important; font-size: 54px !important; font-weight: 400 !important; line-height: .9 !important; color: var(--char-pink) !important; }
+.char-wrap .char-header-info .char-header-sub { font-style: normal !important; font-size: 10.5px !important; letter-spacing: 2px !important; text-transform: uppercase !important; color: var(--ash) !important; }
+.char-wrap .char-header-glam { flex: 0 0 100% !important; margin: 12px 0 0 !important; background: transparent !important; border: 0 !important; border-top: 1px solid rgba(22,17,18,.2) !important; border-bottom: 1px solid rgba(22,17,18,.2) !important; border-radius: 0 !important; padding: 9px 0 !important; text-align: left !important; font-size: 12px !important; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--ash) !important; }
+.char-wrap .char-messages { background: transparent !important; padding: 20px 28px !important; gap: 22px !important; }
+.char-wrap .char-messages::-webkit-scrollbar-thumb { background: rgba(22,17,18,.25) !important; }
+
+/* messages: editorial, no bubbles */
+.char-wrap .char-msg, .char-wrap .char-typing { flex-direction: column !important; gap: 2px !important; align-items: stretch !important; }
+.char-wrap .char-msg-avatar { width: auto !important; height: auto !important; background: none !important; border-radius: 0 !important; margin: 0 !important; font-size: 0 !important; display: block !important; }
+.char-wrap .char-msg.char .char-msg-avatar::before, .char-wrap .char-typing .char-msg-avatar::before { content: 'Char'; font-family: 'Alex Brush','Snell Roundhand',cursive; font-size: 30px; line-height: 1; color: var(--char-pink); }
+.char-wrap .char-msg.user .char-msg-avatar { text-align: right !important; }
+.char-wrap .char-msg.user .char-msg-avatar::before { content: 'You'; font-family: 'Lora',serif; font-size: 10.5px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 500; color: var(--amber); }
+.char-wrap .char-bubble, .char-wrap .char-msg.char .char-bubble, .char-wrap .char-msg.user .char-bubble { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; max-width: 100% !important; color: var(--ink) !important; }
+.char-wrap .char-msg.char .char-bubble { font-size: 15.5px !important; font-weight: 400 !important; line-height: 1.6 !important; }
+.char-wrap .char-bubble p { margin: 0 0 10px !important; }
+.char-wrap .char-bubble p:last-child { margin-bottom: 0 !important; }
+.char-wrap .char-msg.user .char-bubble { align-self: flex-end !important; max-width: 82% !important; text-align: right !important; font-family: 'Playfair Display',Georgia,serif !important; font-style: italic !important; font-size: 18px !important; line-height: 1.4 !important; font-weight: 400 !important; }
+.char-wrap .char-bubble em { color: inherit !important; }
+.char-wrap .char-bubble a { color: var(--char-pink) !important; text-underline-offset: 3px !important; }
+.char-wrap .char-typing-dots { background: none !important; border: 0 !important; padding: 6px 0 !important; }
+.char-wrap .char-typing-dots span { background: var(--char-pink) !important; }
+.char-wrap .char-img-preview { border-radius: 10px !important; }
+
+/* input row */
+.char-wrap .char-upload-preview, .char-wrap .char-disclosure, .char-wrap .char-free-counter { background: transparent !important; padding-left: 28px !important; padding-right: 28px !important; }
+.char-wrap .char-free-counter { padding-top: 10px !important; font-weight: 500 !important; }
+.char-wrap .char-disclosure { padding-top: 10px !important; color: var(--ash) !important; font-size: 11.5px !important; }
+.char-wrap .char-disclosure a { color: var(--ash) !important; }
+.char-wrap .char-input-area { background: transparent !important; border-top: 0 !important; padding: 6px 28px 22px !important; align-items: flex-end !important; gap: 12px !important; }
+.char-wrap .char-text-input { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; padding: 10px 2px !important; font-family: 'Playfair Display',Georgia,serif !important; font-style: italic !important; font-size: 18px !important; font-weight: 400 !important; }
+.char-wrap .char-text-input::placeholder { color: var(--ash) !important; }
+.char-wrap .char-text-input:focus { background: transparent !important; border-bottom-color: var(--char-pink) !important; box-shadow: 0 1px 0 var(--char-pink) !important; }
+.char-wrap .char-send-btn { background: transparent !important; width: 40px !important; height: 44px !important; border-radius: 0 !important; }
+.char-wrap .char-send-btn svg { display: none !important; }
+.char-wrap .char-send-btn::after { content: '→'; font-family: 'Playfair Display',Georgia,serif; font-size: 26px; color: var(--ink); line-height: 1; }
+.char-wrap .char-send-btn:hover { background: transparent !important; }
+.char-wrap .char-send-btn:hover::after { color: var(--char-pink); }
+.char-wrap .char-send-btn:disabled { background: transparent !important; opacity: .35; }
+.char-wrap .char-upload-btn { background: transparent !important; border: 1px solid var(--ink) !important; width: 38px !important; height: 38px !important; margin-bottom: 4px !important; }
+.char-wrap .char-upload-btn:hover { background: rgba(138,25,82,.08) !important; }
+.char-wrap .char-upload-btn svg { stroke: var(--ink) !important; }
+.char-wrap .char-upload-thumb { border: 1px solid var(--ink) !important; border-radius: 10px !important; }
+
+/* save + footer */
+.char-wrap .save-btn { display: none !important; margin: 14px auto 0 !important; background: none !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; padding: 2px 0 !important; font-family: 'Lora',serif !important; font-size: 11px !important; letter-spacing: 2px !important; text-transform: uppercase !important; color: var(--ink) !important; cursor: pointer !important; }
+.char-wrap .char-footer { text-align: center !important; margin-top: 12px !important; font-family: 'Lora',serif !important; font-size: 11.5px !important; color: var(--ash) !important; }
+
+.char-wrap .save-btn.visible { display: block !important; }
+/* paywall inside the editorial shell */
+.char-wrap .char-paywall { background: transparent !important; }
+
+@media(max-width: 520px) {
+  .char-wrap .char-onboard { padding: 30px 20px 32px !important; }
+  .char-wrap .char-onboard::before { left: 20px !important; right: 20px !important; }
+  .char-wrap .char-chat { height: 600px !important; }
+  .char-wrap .char-header, .char-wrap .char-messages { padding-left: 20px !important; padding-right: 20px !important; }
+  .char-wrap .char-upload-preview, .char-wrap .char-disclosure, .char-wrap .char-free-counter { padding-left: 20px !important; padding-right: 20px !important; }
+  .char-wrap .char-input-area { padding: 6px 20px 18px !important; }
+  .char-wrap .char-header-info .char-header-name { font-size: 46px !important; }
+}
 </style>
 
 <div class="char-wrap">
@@ -685,8 +777,8 @@
       <span class="char-field-label">Are You... *</span>
       <div class="char-member-toggle" style="grid-template-columns:1fr 1fr 1fr !important;">
         <button type="button" class="char-member-btn" id="char-member-btn" onclick="charSetMemberStatus('member')">✦ Inner Circle Member</button>
-        <button type="button" class="char-member-btn" id="char-explore-btn" onclick="charSetMemberStatus('exploring')">✨ Just Exploring</button>
-        <button type="button" class="char-member-btn" id="char-guest-btn" onclick="charSetMemberStatus('event')">👋 At an Event</button>
+        <button type="button" class="char-member-btn" id="char-explore-btn" onclick="charSetMemberStatus('exploring')">Just Exploring</button>
+        <button type="button" class="char-member-btn" id="char-guest-btn" onclick="charSetMemberStatus('event')">At an Event</button>
       </div>
     </div>
 
@@ -1075,8 +1167,8 @@
 
     document.getElementById('char-header-glam').innerHTML =
       '✦ ' + sun.replace('The ','') +
-      (moon   ? '<br>☽ ' + moon.replace('The ','')   : '') +
-      (rising ? '<br>↑ ' + rising.replace('The ','') : '');
+      (moon   ? ' &nbsp;·&nbsp; ☽ ' + moon.replace('The ','')   : '') +
+      (rising ? ' &nbsp;·&nbsp; ↑ ' + rising.replace('The ','') : '');
 
     document.getElementById('char-onboard').style.display = 'none';
     document.getElementById('char-chat').classList.add('active');
