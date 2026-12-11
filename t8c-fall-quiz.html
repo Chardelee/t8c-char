@@ -1,4 +1,4 @@
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Alex+Brush&display=swap" rel="stylesheet">
 <style>
 .t8c-quiz{--amber:#9F5E23;--amber-dk:#7A4418;--sand:#E2C3A3;--sand-lt:#FAF0E6;--cream:#F6EEE3;--charcoal:#161112;--muted:#9A7E68;--white:#FFFFFF;--teal:#3D8C8C;--magenta:#B5276E;font-family:'Lora',serif !important;width:100% !important;max-width:600px !important;margin:0 auto !important;padding:20px 0 !important;background:transparent !important;}
 .t8c-quiz *,.t8c-quiz *::before,.t8c-quiz *::after{box-sizing:border-box !important;}
@@ -195,6 +195,61 @@
   .t8c-quiz .btn-row .btn{min-width:100% !important;}
   .t8c-quiz .trinity-grid{grid-template-columns:1fr !important;}
 }
+
+/* ══ EDITORIAL REDESIGN ══ */
+.t8c-quiz{--ink:#161112;--ash:#5E5A56;--pink:#8A1952;--ivory:#F7F1EA;max-width:560px !important;}
+.t8c-quiz .card{background:var(--ivory) !important;border-radius:10px !important;box-shadow:none !important;border:1px solid rgba(22,17,18,0.18) !important;padding:34px 32px 36px !important;overflow:visible !important;}
+.t8c-quiz .card::before{top:14px !important;left:32px !important;right:32px !important;height:4px !important;background:transparent !important;border-top:1px solid var(--ink) !important;border-bottom:1px solid var(--ink) !important;}
+.t8c-quiz .brand-label{color:var(--ink) !important;letter-spacing:2.6px !important;margin:18px 0 18px !important;}
+.t8c-quiz .quiz-h1,.t8c-quiz .quiz-h2,.t8c-quiz .result-name,.t8c-quiz .skin-name{color:var(--ink) !important;}
+.t8c-quiz .quiz-h1 em{color:var(--pink) !important;}
+.t8c-quiz .sub,.t8c-quiz .result-desc,.t8c-quiz .skin-desc,.t8c-quiz .ic-desc,.t8c-quiz .trinity-intro,.t8c-quiz .trinity-card-desc,.t8c-quiz .pps-text,.t8c-quiz .screenshot-note p{color:var(--ash) !important;font-style:normal !important;font-weight:400 !important;}
+.t8c-quiz .sub,.t8c-quiz .result-desc,.t8c-quiz .skin-desc{font-size:15px !important;line-height:1.65 !important;}
+.t8c-quiz .result-tagline,.t8c-quiz .skin-tagline,.t8c-quiz .trinity-card-tagline{color:var(--pink) !important;}
+.t8c-quiz .core-label,.t8c-quiz .look-label,.t8c-quiz .ic-label,.t8c-quiz .pps-label,.t8c-quiz .after-hours-label,.t8c-quiz .skin-routine-label{color:#9F5E23 !important;}
+.t8c-quiz .quiz-label,.t8c-quiz .progress-label,.t8c-quiz .services-label{color:var(--ash) !important;}
+.t8c-quiz .progress-count{color:var(--pink) !important;}
+.t8c-quiz .progress-bar{background:rgba(22,17,18,0.15) !important;border-radius:0 !important;}
+.t8c-quiz .progress-fill{background:var(--ink) !important;border-radius:0 !important;}
+.t8c-quiz .question-text{color:var(--ink) !important;font-weight:600 !important;}
+.t8c-quiz .quiz-input,.t8c-quiz .event-select{background:transparent !important;border:0 !important;border-bottom:1px solid var(--ink) !important;border-radius:0 !important;padding:10px 2px !important;font-weight:400 !important;}
+.t8c-quiz .quiz-input:focus,.t8c-quiz .event-select:focus{border-bottom-color:var(--pink) !important;box-shadow:0 1px 0 var(--pink) !important;}
+.t8c-quiz .track-card,.t8c-quiz .event-toggle-btn,.t8c-quiz .option{background:transparent !important;border:1px solid var(--ink) !important;border-radius:10px !important;}
+.t8c-quiz .track-card:hover,.t8c-quiz .option:hover,.t8c-quiz .event-toggle-btn:hover{background:rgba(138,25,82,0.06) !important;border-color:var(--pink) !important;transform:none !important;}
+.t8c-quiz .track-card.selected,.t8c-quiz .option.selected,.t8c-quiz .event-toggle-btn.selected{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--ivory) !important;}
+.t8c-quiz .track-card.selected .track-title,.t8c-quiz .track-card.selected .track-sub{color:var(--ivory) !important;}
+.t8c-quiz .option.selected *{color:var(--ivory) !important;}
+.t8c-quiz .track-icon{display:none !important;}
+.t8c-quiz .opt-letter{background:transparent !important;border:1px solid currentColor !important;border-radius:50% !important;}
+.t8c-quiz .option.selected .opt-letter{background:var(--ivory) !important;color:var(--ink) !important;}
+.t8c-quiz .btn{border-radius:10px !important;}
+.t8c-quiz .btn-primary{background:var(--pink) !important;}
+.t8c-quiz .btn-primary:hover{background:#6e1342 !important;}
+.t8c-quiz .btn-primary:disabled{background:rgba(22,17,18,0.18) !important;color:var(--ash) !important;}
+.t8c-quiz .btn-outline,.t8c-quiz .save-results-btn{color:var(--ink) !important;border:1px solid var(--ink) !important;border-radius:10px !important;background:transparent !important;}
+.t8c-quiz .result-eyebrow,.t8c-quiz .skin-eyebrow{background:transparent !important;border:0 !important;border-top:1px solid var(--ink) !important;border-bottom:1px solid rgba(22,17,18,0.25) !important;border-radius:0 !important;color:var(--ink) !important;padding:7px 0 !important;display:block !important;}
+.t8c-quiz .look-box,.t8c-quiz .after-hours-box,.t8c-quiz .skin-routine-box{background:transparent !important;border:0 !important;border-top:1px solid var(--ink) !important;border-radius:0 !important;padding:14px 0 !important;}
+.t8c-quiz .pps-wrap,.t8c-quiz .trinity-card,.t8c-quiz .screenshot-note,.t8c-quiz .ic-box{background:transparent !important;border:1px solid rgba(22,17,18,0.4) !important;border-radius:10px !important;}
+.t8c-quiz .ic-box{border:1px solid var(--ink) !important;padding:20px 20px 18px !important;}
+.t8c-quiz .ic-title{font-size:22px !important;font-weight:600 !important;color:var(--ink) !important;}
+.t8c-quiz .ic-free{background:transparent !important;padding:0 !important;color:var(--ash) !important;}
+.t8c-quiz .ic-trial-btn,.t8c-quiz .ic-monthly-btn{display:block !important;text-align:center !important;text-decoration:none !important;font-size:12px !important;letter-spacing:2px !important;text-transform:uppercase !important;font-weight:500 !important;padding:15px 12px !important;border-radius:10px !important;margin:0 0 8px !important;}
+.t8c-quiz .ic-trial-btn{background:var(--pink) !important;color:#fff !important;}
+.t8c-quiz .ic-monthly-btn{border:1px solid var(--ink) !important;color:var(--ink) !important;}
+.t8c-quiz .ic-fine{font-size:12px !important;line-height:1.45 !important;color:var(--ash) !important;text-align:center !important;margin:6px 0 0 !important;}
+.t8c-quiz .moon-badge,.t8c-quiz .rising-badge{background:transparent !important;border:1px solid var(--ink) !important;color:var(--ink) !important;}
+.t8c-quiz .service-link{border:0 !important;border-bottom:1px solid rgba(22,17,18,0.25) !important;border-radius:0 !important;}
+.t8c-quiz .glamazine-box{border-radius:10px !important;}
+.t8c-quiz .glamazine-btn{background:var(--pink) !important;border-radius:10px !important;}
+.t8c-quiz .amber-ring{border-top-color:var(--pink) !important;}
+/* Char CTA: script wordmark feel, pinned to the bottom while results scroll */
+#t8c-char-cta-makeup,#t8c-char-cta-skin{position:sticky !important;bottom:0 !important;z-index:5 !important;margin:0 -32px -36px !important;padding:12px 32px 16px !important;background:linear-gradient(to bottom,rgba(247,241,234,0),#F7F1EA 30%) !important;}
+.t8c-quiz .char-cta-btn{background:var(--pink) !important;border-radius:10px !important;padding:16px 20px !important;margin-top:0 !important;box-shadow:0 6px 18px rgba(138,25,82,0.25) !important;}
+@media(max-width:520px){
+  .t8c-quiz .card{padding:30px 20px 32px !important;}
+  .t8c-quiz .card::before{left:20px !important;right:20px !important;}
+  #t8c-char-cta-makeup,#t8c-char-cta-skin{margin:0 -20px -32px !important;padding:12px 20px 16px !important;}
+}
 </style>
 
 <div class="t8c-quiz">
@@ -326,10 +381,12 @@
       <hr class="divider">
       <div class="ic-box">
         <span class="ic-label">✦ Your Fall Edit Continues</span>
-        <div class="ic-title">Welcome to Inner Circle.</div>
+        <div class="ic-title">Try Char for 4 days.</div>
         <p class="ic-desc">You've found your Beauty Trinity. Char already knows your results — tap below and she'll open right where you left off. No re-entering anything.</p>
         <p class="ic-free">✓ You're now part of Inner Circle Free. Your Beauty Trinity and Fall Edit access are confirmed.</p>
-        <a class="ic-upgrade-link" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
+        <a class="ic-trial-btn" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Start my 4-day trial</a>
+        <a class="ic-monthly-btn" href="https://buy.stripe.com/28E6oIdreeSxfQAdsygrS0u" target="_blank">Or $8.88 per month, no trial</a>
+        <p class="ic-fine">Card required. You won't be charged until your 4-day trial ends, then it's $88 for the year, renewing each year. Cancel anytime.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=category:The%20Fall%20Edit" target="_blank">Book Fall Services</a>
@@ -388,10 +445,12 @@
       <hr class="divider">
       <div class="ic-box">
         <span class="ic-label">✦ Your Fall Edit Continues</span>
-        <div class="ic-title">Welcome to Inner Circle.</div>
+        <div class="ic-title">Try Char for 4 days.</div>
         <p class="ic-desc">You've found your Skin Style. Char already knows your results — tap below and she'll open right where you left off. No re-entering anything.</p>
         <p class="ic-free">✓ You're now part of Inner Circle Free. Your Skin Style and Fall Edit access are confirmed.</p>
-        <a class="ic-upgrade-link" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Upgrade for deeper guidance, event access + Char anytime →</a>
+        <a class="ic-trial-btn" href="https://buy.stripe.com/9B614oeviaCh7k4gEKgrS0d" target="_blank">Start my 4-day trial</a>
+        <a class="ic-monthly-btn" href="https://buy.stripe.com/28E6oIdreeSxfQAdsygrS0u" target="_blank">Or $8.88 per month, no trial</a>
+        <p class="ic-fine">Card required. You won't be charged until your 4-day trial ends, then it's $88 for the year, renewing each year. Cancel anytime.</p>
       </div>
       <span class="services-label">Work With Triple Eight Creative</span>
       <div class="services-list">
@@ -610,7 +669,7 @@
     var container = document.getElementById(containerId);
     if (!container) return;
     var link = buildCharLink(name, core, moon, rising);
-    container.innerHTML = '<a class="char-cta-btn" href="' + link + '" target="_blank">✦ Chat with Char about your results →</a>';
+    container.innerHTML = '<a class="char-cta-btn" href="' + link + '" target="_blank">Talk to Char about my results →</a>';
   }
 
   // ── SOURCE TRACKING — reads ?source= from URL; event mode and track type still win if set
