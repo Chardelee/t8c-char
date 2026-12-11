@@ -200,6 +200,7 @@
 .t8c-quiz .event-toggle-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;}
 .t8c-quiz .event-toggle-btn{padding:15px 14px !important;font-family:'Lora',serif !important;font-size:13px !important;font-weight:500 !important;letter-spacing:1px !important;text-transform:uppercase !important;color:var(--ink) !important;cursor:pointer !important;text-align:center !important;}
 .t8c-quiz .event-toggle-btn.selected{color:var(--ivory) !important;}
+.t8c-quiz .quiz-closing{font-family:'Playfair Display',serif !important;font-style:italic !important;font-size:15px !important;color:var(--ink) !important;text-align:center !important;margin:22px 0 0 !important;}
 </style>
 
 <div class="t8c-quiz">
@@ -209,8 +210,9 @@
     <div class="card">
       <span class="brand-label">Triple Eight Creative</span>
       <div class="quiz-h1">The Signature Beauty Test.</div>
-      <p class="quiz-tagline">Discover what makes beauty yours.</p>
-      <p class="sub">Beauty is personal. Discover the styles, rituals and preferences that make up your beauty identity, from your everyday essentials to the moments worth getting ready for.</p>
+      <p class="quiz-tagline" style="margin-bottom:6px !important;">The Holiday Edition.</p>
+      <p class="quiz-tagline" style="font-size:16px !important;">A little nostalgia. A little glamour. A little more you.</p>
+      <p class="sub">From intimate gatherings and festive celebrations to the beauty rituals in between, discover your signature beauty style and find inspiration for wherever the holidays take you.</p>
 
       <span class="quiz-section-label">Where are you taking the test?</span>
       <div class="event-toggle-grid">
@@ -222,21 +224,22 @@
       <div class="track-grid" style="margin-top:0 !important;">
         <div class="track-card" id="track-makeup" onclick="selectTrack('makeup')">
           <span class="track-title">Signature Glam</span>
-          <p class="track-sub">Makeup, personal style and your Beauty Trinity.</p>
+          <p class="track-sub">Personal style, festive beauty and your Beauty Trinity.</p>
         </div>
         <div class="track-card" id="track-skin" onclick="selectTrack('skin')">
           <span class="track-title">Signature Skin</span>
-          <p class="track-sub">Skincare, grooming and your personal beauty rituals.</p>
+          <p class="track-sub">Skincare, grooming and seasonal beauty rituals.</p>
         </div>
       </div>
-      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Begin Your Discovery</button>
+      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Discover Your Holiday Signature</button>
+      <p class="quiz-closing">The Art of Getting Ready.</p>
     </div>
   </div>
 
   <!-- EMAIL CAPTURE -->
   <div class="screen" id="t8c-s-info">
     <div class="card">
-      <span class="brand-label">Triple Eight Creative</span>
+      <span class="brand-label">Triple Eight Creative | Holiday 2026</span>
       <div class="quiz-h2">Before we begin...</div>
       <p class="sub">Drop your name and email — we'll send your results straight to your inbox.</p>
       <div class="form-group"><span class="quiz-label">First Name *</span><input class="quiz-input" type="text" id="t8c-fn" placeholder="Your first name"></div>

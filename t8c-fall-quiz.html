@@ -250,20 +250,30 @@
   .t8c-quiz .card::before{left:20px !important;right:20px !important;}
   #t8c-char-cta-makeup,#t8c-char-cta-skin{margin:0 -20px -32px !important;padding:12px 20px 16px !important;}
 }
+.t8c-quiz .quiz-section-label{display:block !important;font-family:'Lora',serif !important;font-size:10.5px !important;font-weight:500 !important;letter-spacing:2.4px !important;text-transform:uppercase !important;color:var(--ink) !important;margin:26px 0 10px !important;}
+.t8c-quiz .quiz-tagline{font-family:'Playfair Display',serif !important;font-style:italic !important;font-size:20px !important;color:var(--ink) !important;margin:0 0 14px !important;line-height:1.3 !important;}
+.t8c-quiz .track-card{text-align:left !important;padding:18px !important;}
+.t8c-quiz .track-title{font-size:18px !important;}
+.t8c-quiz .track-sub{font-style:normal !important;font-size:13px !important;color:var(--ink) !important;}
+.t8c-quiz .event-toggle-wrap{margin-top:0 !important;}
+.t8c-quiz .event-toggle-btn{padding:15px 14px !important;font-family:'Lora',serif !important;font-size:13px !important;font-weight:500 !important;letter-spacing:1px !important;text-transform:uppercase !important;color:var(--ink) !important;}
+.t8c-quiz .event-toggle-btn.selected{color:var(--ivory) !important;}
+.t8c-quiz .quiz-h1 em{color:var(--ink) !important;}
 </style>
 
 <div class="t8c-quiz">
   <div class="screen active" id="t8c-s-track">
     <div class="card">
       <span class="brand-label">Triple Eight Creative</span>
-      <div class="quiz-h1">Find Your<br><em>Beauty Trinity.</em></div>
-      <p class="sub">Take the Signature Glam Test. Discover your Core, Moon, and Rising — then build your Fall Edit around them.</p>
+      <div class="quiz-h1">The Signature Beauty Test.</div>
+      <p class="quiz-tagline">Discover what makes beauty yours.</p>
+      <p class="sub">Beauty is personal. Discover the styles, rituals and preferences that make up your beauty identity, from your everyday essentials to the moments worth getting ready for.</p>
 
       <div class="event-toggle-wrap">
-        <span class="quiz-label">Are you... *</span>
+        <span class="quiz-section-label">Where are you taking the test?</span>
         <div class="event-toggle-grid">
-          <button type="button" class="event-toggle-btn" id="evt-try-btn" onclick="setEventMode('trying')">✨ Just Trying</button>
-          <button type="button" class="event-toggle-btn" id="evt-event-btn" onclick="setEventMode('event')">👋 At an Event</button>
+          <button type="button" class="event-toggle-btn" id="evt-try-btn" onclick="setEventMode('trying')">On My Own</button>
+          <button type="button" class="event-toggle-btn" id="evt-event-btn" onclick="setEventMode('event')">At an Event</button>
         </div>
         <div class="event-select-wrap" id="evt-select-wrap">
           <select class="event-select" id="evt-select" onchange="setEventName()">
@@ -274,19 +284,18 @@
           </select>
         </div>
       </div>
-      <div class="track-grid">
+      <span class="quiz-section-label">What would you like to explore?</span>
+      <div class="track-grid" style="margin-top:0 !important;">
         <div class="track-card" id="track-makeup" onclick="selectTrack('makeup')">
-          <span class="track-icon">💄</span>
-          <span class="track-title">I wear makeup</span>
-          <p class="track-sub">Signature Glam path — 5 styles, full Beauty Trinity result</p>
+          <span class="track-title">Signature Glam</span>
+          <p class="track-sub">Makeup, personal style and your Beauty Trinity.</p>
         </div>
         <div class="track-card" id="track-skin" onclick="selectTrack('skin')">
-          <span class="track-icon">✨</span>
-          <span class="track-title">I do skincare &amp; grooming</span>
-          <p class="track-sub">Skin Style path — 4 styles, routine-first results</p>
+          <span class="track-title">Signature Skin</span>
+          <p class="track-sub">Skincare, grooming and your personal beauty rituals.</p>
         </div>
       </div>
-      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Continue →</button>
+      <button class="btn btn-primary" id="track-next-btn" onclick="t8cGo('t8c-s-info')" disabled>Begin Your Discovery</button>
     </div>
   </div>
 
