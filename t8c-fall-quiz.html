@@ -403,6 +403,7 @@
       </div>
       <div class="email-notice" id="t8c-notice-makeup"></div>
       <button class="save-results-btn" onclick="t8cSaveResults('makeup')">↓ Save My Beauty Trinity</button>
+      <button class="save-results-btn share-btn" id="t8c-share-makeup" onclick="t8cShare('makeup')">Send to a friend →</button>
       <div id="t8c-char-cta-makeup"></div>
     </div>
   </div>
@@ -472,6 +473,7 @@
       </div>
       <div class="email-notice" id="t8c-notice-skin"></div>
       <button class="save-results-btn" onclick="t8cSaveResults('skin')">↓ Save My Skin Style</button>
+      <button class="save-results-btn share-btn" id="t8c-share-skin" onclick="t8cShare('skin')">Send to a friend →</button>
       <div id="t8c-char-cta-skin"></div>
     </div>
   </div>
@@ -690,6 +692,28 @@
     return track === 'skin' ? 'Skin Style Test' : 'Signature Glam Test';
   }
 
+
+  // ── SEND TO A FRIEND ─────────────────────────────────────────────────
+  // Shares the quiz link (never the person's email). ?source=friend flows into the CRM + Kit source.
+  var lastResult = { glam:'', track:'makeup' };
+  window.t8cShare = function(track) {
+    var base = window.location.origin + window.location.pathname;
+    var url  = base + '?source=friend';
+    var text = lastResult.glam
+      ? 'I just took The Signature Beauty Test and got ' + lastResult.glam + '. Find out what makes your beauty yours:'
+      : 'Find out what makes your beauty yours. Take The Signature Beauty Test:';
+    var btn  = document.getElementById('t8c-share-' + track);
+    try { fetch('https://t8c-char.netlify.app/.netlify/functions/char-logger', { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body:JSON.stringify({ event:'quiz_share', track: track==='skin'?'Signature Skin':'Signature Glam', glamType:lastResult.glam, source:'friend share', messages:[] }) }).catch(function(){}); } catch(e){}
+    if (navigator.share) {
+      navigator.share({ title:'The Signature Beauty Test', text:text, url:url }).catch(function(){});
+      return;
+    }
+    var full = text + ' ' + url;
+    var done = function(){ if(btn){ var o=btn.textContent; btn.textContent='✓ Link copied. Paste it to a friend'; setTimeout(function(){btn.textContent=o;},3000);} };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(full).then(done).catch(function(){ window.prompt('Copy this link to send to a friend:', full); }); }
+    else { window.prompt('Copy this link to send to a friend:', full); }
+  };
+
   // Logs the quiz result (style names only, no email) to the Char Insights sheet every time a result is shown
   function logQuizResult(glamtype,moon,rising,track,source){
     var sid='';
@@ -701,6 +725,7 @@
   }
 
   function sendToKit(glamtype,moon,rising,track){
+    lastResult = { glam: glamtype, track: track };
     try{logQuizResult(glamtype,moon,rising,track,getEventSource(track));}catch(e){}
     const noticeId=track==='skin'?'t8c-notice-skin':'t8c-notice-makeup';
     const notice=document.getElementById(noticeId);

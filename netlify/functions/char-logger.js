@@ -87,6 +87,12 @@ exports.handler = async function(event) {
       turnCount = 0;
     }
 
+    if (eventType === 'quiz_share') {
+      topics = 'Share to friend: ' + (track || 'Signature Beauty Test');
+      keywords = source;
+      turnCount = 0;
+    }
+
     var payload = JSON.stringify({ topics, keywords, glamType, moon, rising, sessionId, turnCount, event: eventType, track, source });
 
     // Use redirect:'manual' — GAS does a 302 on POST and fetch's auto-follow
