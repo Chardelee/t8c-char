@@ -756,6 +756,12 @@
   .char-wrap .char-input-area { padding: 6px 20px 18px !important; }
   .char-wrap .char-header-info .char-header-name { font-size: 46px !important; }
 }
+
+#char-onboard.char-returning > *:not(.char-avatar-wrap):not(#char-welcome-back) { display: none !important; }
+#char-welcome-back { margin: 6px 0 4px; }
+#char-welcome-back .char-wb-h { font-family: 'Playfair Display',Georgia,serif; font-size: 30px; font-weight: 600; color: #161112; line-height: 1.2; margin-bottom: 10px; }
+#char-welcome-back .char-wb-sub { font-family: 'Lora',serif; font-size: 15px; line-height: 1.6; color: #161112; margin: 0 0 22px; }
+#char-welcome-back .char-wb-no { display: block; margin: 16px auto 0; background: none; border: 0; border-bottom: 1px solid #161112; padding: 2px 0; font-family: 'Lora',serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #161112; cursor: pointer; }
 </style>
 
 <div class="char-wrap">
@@ -945,6 +951,63 @@
 
   // ── STATE ────────────────────────────────────────────────────────────
   let charUser    = { name:'', sun:'', moon:'', rising:'', isMember:null, email:'' };
+
+  // ── REMEMBER ME (this device only) ─────────────────────────────────────
+  // Saves name, email and Signature Glam results in this browser so returning visitors skip the form.
+  var CHAR_PROFILE_KEY = 't8c_char_profile';
+  function charSaveProfile() {
+    try {
+      if (!charUser.name || !charUser.sun || !charUser.email) return;
+      localStorage.setItem(CHAR_PROFILE_KEY, JSON.stringify({
+        name: charUser.name, email: charUser.email, sun: charUser.sun, moon: charUser.moon || '', rising: charUser.rising || '',
+        isMember: charUser.isMember === 'member' ? 'member' : 'exploring'
+      }));
+    } catch (e) {}
+  }
+  function charLoadProfile() {
+    try {
+      var p = JSON.parse(localStorage.getItem(CHAR_PROFILE_KEY) || 'null');
+      if (p && p.name && p.sun && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email || '')) return p;
+    } catch (e) {}
+    return null;
+  }
+  function charForgetMe() {
+    try { localStorage.removeItem(CHAR_PROFILE_KEY); } catch (e) {}
+    var card = document.getElementById('char-welcome-back');
+    if (card) card.remove();
+    document.getElementById('char-onboard').classList.remove('char-returning');
+  }
+  function charContinueAsSaved() {
+    var p = charLoadProfile();
+    if (!p) { charForgetMe(); return; }
+    charSetMemberStatus(p.isMember === 'member' ? 'member' : 'exploring');
+    charUser = { name: p.name, sun: p.sun, moon: p.moon || '', rising: p.rising || '', isMember: charUser.isMember, email: p.email };
+    document.getElementById('char-header-glam').innerHTML =
+      '✦ ' + p.sun.replace('The ','') +
+      (p.moon   ? ' &nbsp;·&nbsp; ☽ ' + p.moon.replace('The ','')   : '') +
+      (p.rising ? ' &nbsp;·&nbsp; ↑ ' + p.rising.replace('The ','') : '');
+    document.getElementById('char-onboard').style.display = 'none';
+    document.getElementById('char-chat').classList.add('active');
+    document.querySelector('.char-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    charInitialMessage();
+  }
+  function charShowWelcomeBack() {
+    var p = charLoadProfile();
+    if (!p) return;
+    var onboard = document.getElementById('char-onboard');
+    var card = document.createElement('div');
+    card.id = 'char-welcome-back';
+    var h = document.createElement('div'); h.className = 'char-wb-h'; h.textContent = 'Welcome back, ' + p.name + '.';
+    var sub = document.createElement('p'); sub.className = 'char-wb-sub';
+    sub.textContent = 'Signed in as ' + p.email + '. Your Signature Glam results are saved on this device.';
+    var go = document.createElement('button'); go.type = 'button'; go.className = 'char-btn'; go.textContent = 'Continue as ' + p.name + ' →';
+    go.onclick = charContinueAsSaved;
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'char-wb-no'; no.textContent = 'Not me';
+    no.onclick = charForgetMe;
+    card.appendChild(h); card.appendChild(sub); card.appendChild(go); card.appendChild(no);
+    onboard.classList.add('char-returning');
+    onboard.insertBefore(card, onboard.children[1] || null);
+  }
 
   // ── MEMBER / GUEST TOGGLE ───────────────────────────────────────────────
   // charModeSwitch — called when guest selects an event from the dropdown
@@ -1164,6 +1227,7 @@
     }
 
     charUser = { name: name, sun: sun, moon: moon, rising: rising, isMember: charUser.isMember, email: email };
+    charSaveProfile();
 
     document.getElementById('char-header-glam').innerHTML =
       '✦ ' + sun.replace('The ','') +
@@ -1598,14 +1662,15 @@
 
       // Set charUser directly — no form validation needed
       charUser = { name: pName, sun: pCore, moon: pMoon || '', rising: pRising || '', isMember: status, email: charEmailFromHash() };
+      charSaveProfile();
 
       // Update the Trinity display header
       var header = document.getElementById('char-header-glam');
       if (header) {
         header.innerHTML =
           '✦ ' + pCore.replace('The ','') +
-          (pMoon   ? '<br>☽ ' + pMoon.replace('The ','')   : '') +
-          (pRising ? '<br>↑ ' + pRising.replace('The ','') : '');
+          (pMoon   ? ' &nbsp;·&nbsp; ☽ ' + pMoon.replace('The ','')   : '') +
+          (pRising ? ' &nbsp;·&nbsp; ↑ ' + pRising.replace('The ','') : '');
       }
 
       // Skip onboarding, go straight to chat
@@ -1621,6 +1686,8 @@
       // Small delay so the page settles and the Netlify function warms up
       // before the first API call fires — prevents cold-start glitch errors
       setTimeout(charInitialMessage, 1200);
+    } else {
+      charShowWelcomeBack();
     }
   });
 
