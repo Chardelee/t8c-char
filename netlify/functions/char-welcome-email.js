@@ -240,7 +240,7 @@ exports.handler = async function(event) {
         'Authorization': 'Bearer ' + RESEND_KEY
       },
       body: JSON.stringify({
-        from:    'Char · T8C <char@tripleeightcreative.com>',
+        from:    'Triple Eight Creative <char@tripleeightcreative.com>',
         to:      [email],
         subject: subject,
         html:    html

@@ -44,7 +44,7 @@ async function handler(event, context, deps) {
   var res = await fetchFn('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY },
-    body: JSON.stringify({ from: env.RESULTS_EMAIL_FROM || 'Char · T8C <char@tripleeightcreative.com>', to: [email], subject: mail.subject, html: mail.html, text: mail.text })
+    body: JSON.stringify({ from: env.RESULTS_EMAIL_FROM || 'Triple Eight Creative <char@tripleeightcreative.com>', to: [email], subject: mail.subject, html: mail.html, text: mail.text })
   });
   var body = {}; try { body = await res.json(); } catch (e) {}
   if (!res.ok) { console.error('Resend failed:', res.status, JSON.stringify(body).slice(0, 200)); return reply(200, { success: false, error: 'send-failed' }); }
