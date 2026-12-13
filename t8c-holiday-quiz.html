@@ -744,6 +744,9 @@
         moon:     moon,
         rising:   rising,
         skinType: track==='skin'?'Skin Style':'Signature Glam',
+        track:    track==='skin'?'skin':'glam',
+        page:     window.location.pathname,
+        eventMode:eventMode==='event'?'event':'own',
         source:   urlSourceParam
       })
     })

@@ -278,7 +278,6 @@
         <div class="event-select-wrap" id="evt-select-wrap">
           <select class="event-select" id="evt-select" onchange="setEventName()">
             <option value="">Select your event...</option>
-            <option value="Entering My Villain Era: Speed Networking After Dark">Entering My Villain Era: Speed Networking After Dark</option>
             <option value="T8C Pop-Up">T8C Pop-Up</option>
             <option value="Hotel Partner">Hotel Partner</option>
           </select>
@@ -660,7 +659,6 @@
   // ── CHAR HANDOFF HELPERS ──────────────────────────────────────────────
   function getCharMode() {
     var map = {
-      'Entering My Villain Era: Speed Networking After Dark': 'villainera',
       'T8C Pop-Up': 't8cpopup',
       'Hotel Partner': 'hotelpartner'
     };
@@ -807,6 +805,10 @@
         moon:     moon,
         rising:   rising,
         skinType: track==='skin'?'Skin Style':'Signature Glam',
+        track:    track==='skin'?'skin':'glam',
+        page:     window.location.pathname,
+        eventMode:quizEventMode==='event'?'event':'own',
+        eventName:quizEventMode==='event'?quizEventName:'',
         source:   source
       })
     })
