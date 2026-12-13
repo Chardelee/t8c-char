@@ -11,3 +11,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Headers = "Content-Type"
     Access-Control-Allow-Methods = "POST, OPTIONS"
+
+# Stripe → Kit membership sync: retry any failed syncs hourly
+[functions."stripe-kit-retry"]
+  schedule = "@hourly"
