@@ -357,7 +357,7 @@
         <a class="btn btn-outline" id="t8c-pinterest" href="#" target="_blank">Style Board</a>
       </div>
       <div class="email-notice" id="t8c-notice-makeup"></div>
-      <button class="save-results-btn" onclick="t8cSaveResults('makeup')">↓ Save My Results</button>
+      <button class="save-results-btn" onclick="t8cSaveResults('makeup')">✉ Email Me My Full Breakdown</button>
       <button class="save-results-btn share-btn" id="t8c-share-makeup" onclick="t8cShare('makeup')">Send to a friend →</button>
       <button class="save-results-btn share-btn" id="t8c-card-makeup" onclick="t8cCard('makeup')">Save a card to post →</button>
       <div id="t8c-char-cta-makeup"></div>
@@ -440,7 +440,7 @@
         <a class="btn btn-outline" href="https://www.pinterest.com/studiotripleeight/signature-glam-styles/" target="_blank">Style Board</a>
       </div>
       <div class="email-notice" id="t8c-notice-skin"></div>
-      <button class="save-results-btn" onclick="t8cSaveResults('skin')">↓ Save My Results</button>
+      <button class="save-results-btn" onclick="t8cSaveResults('skin')">✉ Email Me My Full Breakdown</button>
       <button class="save-results-btn share-btn" id="t8c-share-skin" onclick="t8cShare('skin')">Send to a friend →</button>
       <button class="save-results-btn share-btn" id="t8c-card-skin" onclick="t8cCard('skin')">Save a card to post →</button>
       <div id="t8c-char-cta-skin"></div>
@@ -730,7 +730,7 @@
   }
 
   function sendToKit(glamtype,moon,rising,track){
-    lastResult = { glam: glamtype, track: track };
+    lastResult = { glam: glamtype, moon: moon, rising: rising, track: track };
     try{logQuizResult(glamtype,moon,rising,track,(eventMode==='event'?'Holiday Edition (event)':'Holiday Edition')+(urlSourceParam?' / '+urlSourceParam:''));}catch(e){}
     const noticeId=track==='skin'?'t8c-notice-skin':'t8c-notice-makeup';
     const notice=document.getElementById(noticeId);
@@ -751,106 +751,34 @@
       })
     })
     .then(function(res){return res.json();})
-    .then(function(data){
-      if(data.success){
-        notice.className='email-notice ok';
-        notice.textContent='✓ Your results have been sent to '+user.email;
-      } else {
-        notice.className='email-notice fail';
-        notice.textContent="Couldn't email right now — your results are right here!";
-      }
-    })
-    .catch(function(){
-      notice.className='email-notice fail';
-      notice.textContent="Couldn't email right now — your results are right here!";
-    });
+    .then(function(data){ if(!data.success) console.warn('kit-subscribe: not saved'); })
+    .catch(function(){});
+    emailResults(glamtype,moon,rising,track,notice,false);
   }
 
   // ── SAVE RESULTS ──────────────────────────────────────────────────────
+  function emailResults(core,moon,rising,track,notice,isResend){
+    if(notice){notice.className='email-notice';notice.textContent='Sending your full breakdown…';}
+    return fetch('https://t8c-char.netlify.app/.netlify/functions/quiz-results-email',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:user.email,firstName:user.firstName,edition:'holiday',track:track==='skin'?'skin':'glam',core:core,moon:moon,rising:rising})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(notice){
+        if(d&&d.success){notice.className='email-notice ok';notice.textContent='✓ Your full breakdown is on its way to '+user.email+'. Check spam or promotions if you don\'t see it.';}
+        else{notice.className='email-notice fail';notice.textContent="Couldn't email right now — your results are right here!";}
+      }
+      return !!(d&&d.success);
+    }).catch(function(){if(notice){notice.className='email-notice fail';notice.textContent="Couldn't email right now — your results are right here!";}return false;});
+  }
+
   window.t8cSaveResults = function(track) {
-    var lines = ['✦ YOUR BEAUTY SIGNATURE', 'Triple Eight Creative', ''];
-
-    if (track === 'makeup') {
-      var core   = document.getElementById('t8c-rname').textContent;
-      var tag    = document.getElementById('t8c-rtagline').textContent;
-      var energy = document.getElementById('t8c-rfallenergy').textContent;
-      var prep   = document.getElementById('t8c-rprep').textContent;
-      var polish = document.getElementById('t8c-rpolish').textContent;
-      var sig    = document.getElementById('t8c-rsignature').textContent;
-      var ah     = document.getElementById('t8c-rafterhours').textContent;
-      var moonN  = document.getElementById('t8c-moon-name').textContent;
-      var risingN= document.getElementById('t8c-rising-name').textContent;
-      lines.push('CORE — ' + core);
-      lines.push(tag);
-      lines.push('');
-      lines.push('YOUR SIGNATURE STYLE');
-      lines.push(energy);
-      lines.push('');
-      lines.push('PREP: ' + prep);
-      lines.push('POLISH: ' + polish);
-      lines.push('SIGNATURE: ' + sig);
-      lines.push('');
-      lines.push('AFTER HOURS: ' + ah);
-      lines.push('');
-      lines.push('YOUR BEAUTY TRINITY');
-      lines.push('Moon: ' + moonN);
-      lines.push('Rising: ' + risingN);
-    } else {
-      var core   = document.getElementById('t8c-skin-name').textContent;
-      var tag    = document.getElementById('t8c-skin-tagline').textContent;
-      var routine= document.getElementById('t8c-skin-routine').textContent;
-      var prep   = document.getElementById('t8c-skin-prep').textContent;
-      var polish = document.getElementById('t8c-skin-polish').textContent;
-      var sig    = document.getElementById('t8c-skin-sig').textContent;
-      var moonN  = document.getElementById('t8c-skin-moon-name').textContent;
-      var risingN= document.getElementById('t8c-skin-rising-name').textContent;
-      lines.push('CORE — ' + core);
-      lines.push(tag);
-      lines.push('');
-      lines.push('YOUR SKIN SIGNATURE');
-      lines.push(routine);
-      lines.push('');
-      lines.push('PREP: ' + prep);
-      lines.push('POLISH: ' + polish);
-      lines.push('SIGNATURE: ' + sig);
-      lines.push('');
-      lines.push('YOUR BEAUTY TRINITY');
-      lines.push('Moon: ' + moonN);
-      lines.push('Rising: ' + risingN);
-    }
-
-    lines.push('');
-    lines.push('Explore Holiday Gifts:');
-    lines.push('https://shopmy.us/chardesmithbeauty');
-    lines.push('');
-    lines.push('Book Holiday Glam:');
-    lines.push('https://app.acuityscheduling.com/schedule.php?owner=30467723&appointmentType=category:T8C%20Holiday');
-    lines.push('');
-    lines.push('Gift a Holiday Glam:');
-    lines.push('https://buy.stripe.com/dRmdRabj68u9bAkgEKgrS0v');
-    lines.push('');
-    lines.push('Gift the Signature Glam Bundle:');
-    lines.push('https://buy.stripe.com/aFaaEY9aY7q5awgagmgrS0w');
-    lines.push('');
-    lines.push('tripleeightcreative.com');
-
-    var text = lines.join('\n');
-    if (navigator.share) {
-      navigator.share({ title: 'My Beauty Signature — Triple Eight Creative', text: text }).catch(function(){});
-    } else {
-      navigator.clipboard.writeText(text).then(function() {
-        var btns = document.querySelectorAll('.t8c-quiz .save-results-btn');
-        btns.forEach(function(b) {
-          var orig = b.textContent;
-          b.textContent = '✓ Copied to clipboard';
-          setTimeout(function() { b.textContent = orig; }, 2500);
-        });
-      }).catch(function() {
-        var win = window.open('', '_blank');
-        win.document.write('<pre style="font-family:Georgia,serif;padding:24px;max-width:620px;margin:0 auto;line-height:1.7;">' + text.replace(/</g,'&lt;') + '</pre>');
-        win.document.close();
-      });
-    }
+    var r=lastResult; if(!r) return;
+    var noticeId=track==='skin'?'t8c-notice-skin':'t8c-notice-makeup';
+    var btns=document.querySelectorAll('.t8c-quiz .save-results-btn');
+    btns.forEach(function(b){b.dataset.orig=b.dataset.orig||b.textContent;b.textContent='Sending…';b.disabled=true;});
+    emailResults(r.glam,r.moon,r.rising,r.track,document.getElementById(noticeId),true).then(function(ok){
+      btns.forEach(function(b){b.textContent=ok?'✓ Sent to your email':'Couldn\'t send, try again';b.disabled=false;setTimeout(function(){b.textContent=b.dataset.orig;},3000);});
+    });
   };
 
 })();
