@@ -89,6 +89,33 @@ exports.handler = async function(event) {
       } catch (e) { console.error('Extra tag failed (non-fatal):', ids[j].name, e.message); }
     }
 
+    // ── Inner Circle Free: every test taker starts here, unless already on a trial/paid plan ──
+    try {
+      var qs = 'api_secret=' + encodeURIComponent(API_SECRET);
+      var sr = await fetch(BASE + '/subscribers?' + qs + '&email_address=' + encodeURIComponent(email));
+      var sd = await sr.json();
+      var sid = sd && sd.subscribers && sd.subscribers[0] && sd.subscribers[0].id;
+      var hasMembership = false;
+      if (sid) {
+        var tr = await fetch(BASE + '/subscribers/' + sid + '/tags?' + qs);
+        var td = await tr.json();
+        (td.tags || []).forEach(function (t) {
+          var n = String(t.name).toLowerCase();
+          if (n === 'inner circle - trial' || n === 'inner circle paid') hasMembership = true;
+        });
+      }
+      if (!hasMembership) {
+        var freeId = await tagId('Inner Circle Free');
+        if (freeId) {
+          await fetch(BASE + '/tags/' + freeId + '/subscribe', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ api_secret: API_SECRET, email: email })
+          });
+          plan.tags.push('Inner Circle Free');
+        }
+      }
+    } catch (e) { console.error('Inner Circle Free tag failed (non-fatal):', e.message); }
+
     logToSheetAsync(email, firstName, glamType, moon, rising, source);
 
     return { statusCode: 200, headers: CORS, body: JSON.stringify({ success: true, tags: plan.tags }) };
