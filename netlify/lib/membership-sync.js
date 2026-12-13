@@ -126,7 +126,8 @@ function desiredTags(a) {
     // trial ended, first charge failed: no access, not lapsed yet
     d[a.plan] = true; d.PAYMENT_ISSUE = true; d.FREE = null; d.LAPSED = null;
   } else if (a.kind === 'ended') {
-    d.LAPSED = true; // keep ANNUAL/MONTHLY as history; only Paid/Trial/Payment Issue/Free go
+    d.LAPSED = true; // ended trial or plan: back to the free tier (keeps Lapsed so we know they were a member)
+    d.FREE = true;
     d.ANNUAL = null; d.MONTHLY = null;
   }
   return d; // null = leave as is

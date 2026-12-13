@@ -145,7 +145,7 @@ async function send(w, store, type, obj, id) {
   console.log('9b. Access actually ends');
   s.status = 'canceled';
   await send(w, st, 'customer.subscription.deleted', s);
-  eq(w.tagsOf(E), [TAGS.ANNUAL, TAGS.LAPSED, TAGS.OTHER].sort(), 'Paid removed, Lapsed applied, history + unrelated tags kept');
+  eq(w.tagsOf(E), [TAGS.FREE, TAGS.ANNUAL, TAGS.LAPSED, TAGS.OTHER].sort(), 'Paid removed, Lapsed applied, history + unrelated tags kept');
   console.log('9c. Resubscribes later');
   s.status = 'canceled'; var s4 = w.sub('sub_4', 'cus_1', 'active', 'price_monthly'); w.inv('sub_4', 888);
   await send(w, st, 'invoice.paid', { customer: 'cus_1', subscription: 'sub_4', amount_paid: 888 });
@@ -155,7 +155,7 @@ async function send(w, store, type, obj, id) {
   var D = 'late@example.com'; w.cust('cus_5', D); w.kitSub(D, []);
   var s5 = w.sub('sub_5', 'cus_5', 'canceled', 'price_annual'); w.inv('sub_5', 8800);
   await send(w, st, 'customer.subscription.created', { id: 'sub_5', customer: 'cus_5', status: 'trialing' });
-  eq(w.tagsOf(D), [TAGS.LAPSED], 'stale "trialing" event cannot re-grant Trial; current Stripe state wins');
+  eq(w.tagsOf(D), [TAGS.FREE, TAGS.LAPSED], 'stale "trialing" event cannot re-grant Trial; current Stripe state wins');
 
   console.log('11. Excluded products');
   var P = 'pro@example.com'; w.cust('cus_6', P); w.kitSub(P, ['25500601']);
