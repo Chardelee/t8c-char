@@ -20,106 +20,78 @@ exports.handler = async function(event) {
     var data      = JSON.parse(event.body);
     var email     = (data.email     || '').trim();
     var firstName = (data.firstName || '').trim();
+    var source    = (data.source    || '').trim();
     var glamType  = (data.glamType  || '').trim();
     var moon      = (data.moon      || '').trim();
     var rising    = (data.rising    || '').trim();
-    var source    = (data.source    || '').trim();
 
     if (!email) {
-      return {
-        statusCode: 400,
-        headers: CORS,
-        body: JSON.stringify({ error: 'Email required' })
-      };
+      return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Email required' }) };
     }
 
     var API_SECRET = process.env.KIT_API_KEY;
     if (!API_SECRET) {
       console.error('KIT_API_KEY env var is not set');
-      return {
-        statusCode: 500,
-        headers: CORS,
-        body: JSON.stringify({ error: 'Server config error' })
-      };
+      return { statusCode: 500, headers: CORS, body: JSON.stringify({ error: 'Server config error' }) };
     }
 
     var BASE = 'https://api.convertkit.com/v3';
+    var plan = require('../lib/quiz-tags').buildPlan(data);
 
-    // ── Step 1: Find "Signature Glam Test" tag by listing existing tags ─────
-    // Kit v3 POST /tags now returns 422 when tag name already exists,
-    // so we list first and only create if not found.
-    var tagId;
-    var listRes  = await fetch(BASE + '/tags?api_secret=' + encodeURIComponent(API_SECRET), {
-      method: 'GET', headers: { 'Content-Type': 'application/json' }
-    });
+    // ── Resolve tag IDs by name (list first; create only if missing) ────────
+    var listRes  = await fetch(BASE + '/tags?api_secret=' + encodeURIComponent(API_SECRET));
     var listData = await listRes.json();
-    var existing = (listData.tags || []).find(function(t) { return t.name === 'Signature Glam Test'; });
+    var byName = {};
+    (listData.tags || []).forEach(function(t) { byName[String(t.name).toLowerCase()] = t.id; });
 
-    if (existing) {
-      tagId = existing.id;
-      console.log('SGT tag found via list, id:', tagId);
-    } else {
-      // Tag doesn't exist yet — create it
-      var createRes  = await fetch(BASE + '/tags', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_secret: API_SECRET, tag: { name: 'Signature Glam Test' } })
+    async function tagId(name) {
+      var id = byName[name.toLowerCase()];
+      if (id) return id;
+      var cr = await fetch(BASE + '/tags', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_secret: API_SECRET, tag: { name: name } })
       });
-      var createData = await createRes.json();
-      tagId = createData.id;
-      console.log('SGT tag created, id:', tagId, 'status:', createRes.status);
+      var cd = await cr.json();
+      if (cd && cd.id) { byName[name.toLowerCase()] = cd.id; return cd.id; }
+      return null;
     }
 
-    if (!tagId) {
-      console.error('Could not get SGT tag id. List response:', JSON.stringify(listData).slice(0, 200));
-      return {
-        statusCode: 500,
-        headers: CORS,
-        body: JSON.stringify({ success: false, error: 'Tag lookup failed' })
-      };
+    var ids = [];
+    for (var i = 0; i < plan.tags.length; i++) {
+      var id = await tagId(plan.tags[i]);
+      if (id) ids.push({ id: id, name: plan.tags[i] }); else console.error('Could not resolve tag:', plan.tags[i]);
+    }
+    if (!ids.length) {
+      return { statusCode: 500, headers: CORS, body: JSON.stringify({ success: false, error: 'Tag lookup failed' }) };
     }
 
-    // ── Step 2: Subscribe via tag — this creates or updates the subscriber ──
-    var subPayload = {
-      api_secret: API_SECRET,
-      email:      email
-    };
+    // ── First tag creates/updates the subscriber + fields; the rest add tags ─
+    var subPayload = { api_secret: API_SECRET, email: email };
     if (firstName) subPayload.first_name = firstName;
+    if (Object.keys(plan.fields).length) subPayload.fields = plan.fields;
 
-    // Custom fields (must exist in Kit dashboard under Subscribers > Fields)
-    var fields = {};
-    if (glamType) fields.beauty_trinity_core   = glamType;
-    if (moon)     fields.beauty_trinity_moon    = moon;
-    if (rising)   fields.beauty_trinity_rising  = rising;
-    if (source)   fields.sgt_source             = source;
-    if (Object.keys(fields).length) subPayload.fields = fields;
-
-    var subRes  = await fetch(BASE + '/tags/' + tagId + '/subscribe', {
-      method:  'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(subPayload)
+    var subRes  = await fetch(BASE + '/tags/' + ids[0].id + '/subscribe', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(subPayload)
     });
     var subBody = await subRes.json();
     console.log('Subscribe response:', subRes.status, JSON.stringify(subBody).slice(0, 300));
-
     if (!subRes.ok) {
       console.error('Subscribe failed:', subRes.status, JSON.stringify(subBody));
-      return {
-        statusCode: subRes.status,
-        headers: CORS,
-        body: JSON.stringify({ success: false, error: subBody })
-      };
+      return { statusCode: subRes.status, headers: CORS, body: JSON.stringify({ success: false, error: subBody }) };
     }
 
-    // ── Subscriber captured — fire-and-forget non-blocking tasks ────────────
-    if (source) applySourceTagAsync(API_SECRET, BASE, email, source);
+    for (var j = 1; j < ids.length; j++) {
+      try {
+        await fetch(BASE + '/tags/' + ids[j].id + '/subscribe', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_secret: API_SECRET, email: email })
+        });
+      } catch (e) { console.error('Extra tag failed (non-fatal):', ids[j].name, e.message); }
+    }
+
     logToSheetAsync(email, firstName, glamType, moon, rising, source);
 
-    return {
-      statusCode: 200,
-      headers: CORS,
-      body: JSON.stringify({ success: true })
-    };
+    return { statusCode: 200, headers: CORS, body: JSON.stringify({ success: true, tags: plan.tags }) };
 
   } catch (err) {
     console.error('kit-subscribe unhandled error:', err.message);
@@ -166,30 +138,6 @@ function logToSheetAsync(email, firstName, glamType, moon, rising, source) {
       console.log('GAS body:', body.slice(0, 150));
     } catch (e) {
       console.log('Sheet log error (non-fatal):', e.message);
-    }
-  })();
-}
-
-// ── Fire-and-forget: apply event source as a second tag ─────────────────────
-function applySourceTagAsync(apiSecret, base, email, source) {
-  (async function() {
-    try {
-      var tagRes  = await fetch(base + '/tags', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_secret: apiSecret, tag: { name: source } })
-      });
-      var tagData = await tagRes.json();
-      var tagId   = tagData.id;
-      if (!tagId) return;
-
-      await fetch(base + '/tags/' + tagId + '/subscribe', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_secret: apiSecret, email: email })
-      });
-    } catch (e) {
-      console.log('Source tag error (non-fatal):', e.message);
     }
   })();
 }
