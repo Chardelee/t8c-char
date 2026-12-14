@@ -664,12 +664,13 @@
         x.fillStyle=BRONZE;x.font='500 26px "Lora",Georgia,serif';x.textAlign='left';cardSpaced(x,r[0],W/2,y,7,'center');
         x.fillStyle=INK;x.font='600 56px "Playfair Display",Georgia,serif';x.textAlign='center';x.fillText(r[1],W/2,y+74);y+=175;
       });
-      x.fillStyle=INK;x.textAlign='center';x.font='700 64px "Playfair Display",Georgia,serif';x.fillText('The Signature Beauty Test.',W/2,H-390);
-      x.fillStyle=PINK;x.font='italic 400 40px "Playfair Display",Georgia,serif';x.fillText('The Holiday Edition.',W/2,H-320);
-      var bw=560,bh=96,bx=(W-bw)/2,by=H-260;x.fillStyle=PINK;
+      x.fillStyle=INK;x.textAlign='center';x.font='700 64px "Playfair Display",Georgia,serif';x.fillText('The Signature Beauty Test.',W/2,H-410);
+      x.fillStyle=PINK;x.font='italic 400 40px "Playfair Display",Georgia,serif';x.fillText('The Holiday Edition.',W/2,H-340);
+      var bw=560,bh=96,bx=(W-bw)/2,by=H-280;x.fillStyle=PINK;
       if(x.roundRect){x.beginPath();x.roundRect(bx,by,bw,bh,14);x.fill();}else{x.fillRect(bx,by,bw,bh);}
       x.fillStyle='#fff';x.font='500 28px "Lora",Georgia,serif';cardSpaced(x,'Take the test',W/2,by+60,7,'center');
-      x.fillStyle=INK;x.font='400 30px "Lora",Georgia,serif';x.fillText('tripleeightcreative.com',W/2,H-110);
+      x.fillStyle=PINK;x.font='500 28px "Lora",Georgia,serif';x.textAlign='center';x.fillText('Follow + tag us @tripleeightcreative',W/2,H-135);
+      x.fillStyle=INK;x.font='400 30px "Lora",Georgia,serif';x.fillText('tripleeightcreative.com',W/2,H-90);
       c.toBlob(function(blob){
         var file=new File([blob],'my-signature-beauty-result.png',{type:'image/png'});
         var done=function(){if(btn)btn.textContent=orig;};
